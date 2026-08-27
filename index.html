@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="ru" data-accent="clay">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Done — фирменный стиль</title>
+  <link rel="icon" href="logos/icon-a.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #141311;
+      --paper: #F3EEE4;
+      --stone: #C9C0B3;
+      --accent: #C27856;
+      --accent-rgb: 194, 120, 86;
+    }
+    html[data-accent="clay"] { --accent: #C27856; --accent-rgb: 194, 120, 86; }
+    html[data-accent="copper"] { --accent: #B56A3A; --accent-rgb: 181, 106, 58; }
+    html[data-accent="ink"] { --accent: #141311; --accent-rgb: 20, 19, 17; }
+    html[data-accent="brick"] { --accent: #C24B3A; --accent-rgb: 194, 75, 58; }
+    html[data-accent="wine"] { --accent: #7A2E38; --accent-rgb: 122, 46, 56; }
+    html[data-accent="indigo"] { --accent: #1E3A4C; --accent-rgb: 30, 58, 76; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Outfit, system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    a { color: inherit; }
+    nav {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; gap: 8px; align-items: center;
+      padding: 14px 28px;
+      background: rgba(243,238,228,.92);
+      color: var(--ink);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(20,19,17,.08);
+      font-size: 13px; font-weight: 600; letter-spacing: .04em;
+    }
+    nav .brand { margin-right: auto; font-size: 18px; font-weight: 800; letter-spacing: -.03em; }
+    nav a {
+      text-decoration: none; padding: 6px 10px; border-radius: 999px;
+    }
+    nav a:hover { background: rgba(20,19,17,.06); }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .hero { min-height: auto; display: grid; align-content: start; padding: 48px 0 72px; }
+    .kicker {
+      font-size: 12px; font-weight: 600; letter-spacing: .18em;
+      text-transform: uppercase; color: rgba(20,19,17,.55); margin-bottom: 28px;
+    }
+    h1 {
+      font-size: clamp(42px, 8vw, 96px); font-weight: 800;
+      letter-spacing: -.04em; line-height: .92;
+    }
+    .hero p { margin-top: 28px; max-width: 540px; font-size: 20px; color: rgba(20,19,17,.72); }
+    .hero-meta { display: flex; gap: 28px; margin-top: 48px; font-size: 13px; color: rgba(20,19,17,.55); }
+    section { padding: 88px 0; scroll-margin-top: 64px; }
+    h2 { font-size: clamp(28px, 4vw, 42px); letter-spacing: -.03em; margin-bottom: 16px; }
+    h3 { font-size: 22px; letter-spacing: -.02em; margin-bottom: 8px; }
+    .lead { font-size: 18px; max-width: 640px; color: rgba(20,19,17,.72); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 36px; }
+    .card {
+      background: #fff; border-radius: 20px; padding: 28px;
+      border: 1px solid rgba(20,19,17,.06);
+    }
+    .card strong { display: block; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px; opacity: .5; }
+    .concept .wrap { display: grid; gap: 48px; }
+    .lockup { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+    .lockup-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px 40px;
+      align-items: start;
+    }
+    .lockup-block .lockup-note {
+      margin-top: 16px;
+      max-width: 520px;
+    }
+    .dot-sq {
+      display: inline-block;
+      width: .2em;
+      height: .2em;
+      margin-left: .06em;
+      background: var(--accent);
+      vertical-align: .08em;
+      border-radius: .02em;
+    }
+    .logo-sketches { margin-top: 56px; }
+    .logo-sketches > .note { max-width: 520px; }
+    .sketch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .sketch {
+      margin: 0;
+      background: #fff;
+      border: 1px solid rgba(20,19,17,.06);
+      border-radius: 20px;
+      padding: 28px 18px 16px;
+      min-height: 180px;
+      display: grid;
+      align-content: center;
+    }
+    .sketch-art {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 96px;
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 800;
+      letter-spacing: -.05em;
+      line-height: 1;
+      text-align: center;
+    }
+    .sketch figcaption {
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: .5;
+      text-align: center;
+    }
+    .sketch.is-ink {
+      background: #141311;
+      color: #F3EEE4;
+    }
+    .sketch.is-ink figcaption { color: #F3EEE4; opacity: .5; }
+    .p-disc, .p-ring, .p-cap, .p-soft, .p-under {
+      display: inline-block;
+      flex: none;
+      background: var(--accent);
+    }
+    .p-disc {
+      width: .22em; height: .22em;
+      border-radius: 50%;
+      margin-left: .1em;
+      vertical-align: .06em;
+    }
+    .p-ring {
+      width: .26em; height: .26em;
+      background: transparent;
+      border: .065em solid var(--accent);
+      border-radius: 50%;
+      box-sizing: border-box;
+      margin-left: .08em;
+      vertical-align: .05em;
+    }
+    .p-cap {
+      width: .7em; height: .7em;
+      border-radius: 50%;
+      margin-left: .08em;
+    }
+    .p-soft {
+      width: .22em; height: .22em;
+      border-radius: .08em;
+      margin-left: .06em;
+      vertical-align: .08em;
+    }
+    .p-big { font-size: 1.55em; color: var(--accent); line-height: .55; }
+    .p-high { color: var(--accent); font-size: 1.05em; vertical-align: .45em; margin-left: .02em; }
+    .p-lead { color: var(--accent); margin-right: .04em; }
+    .wm-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .14em;
+    }
+    .p-under {
+      width: .26em; height: .26em;
+      border-radius: 50%;
+    }
+    .icon-as-dot {
+      width: .82em; height: .82em;
+      border-radius: 22%;
+      margin-left: .1em;
+    }
+    .qa-mark {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: .08em;
+      font-size: .7em;
+      line-height: 1;
+    }
+    .qa-mark .q { font-weight: 500; opacity: .4; letter-spacing: -.03em; }
+    .neg-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: .78em; height: .78em;
+      margin-left: .1em;
+      background: #141311;
+      border-radius: 22%;
+      vertical-align: -.06em;
+    }
+    .sketch.is-ink .neg-dot { background: #F3EEE4; }
+    .neg-dot i {
+      width: .3em; height: .3em;
+      border-radius: 50%;
+      background: var(--paper);
+      display: block;
+    }
+    .sketch.is-ink .neg-dot i { background: #141311; }
+    .dot-color { margin-top: 8px; }
+    .dot-picker {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .dot-opt {
+      appearance: none;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      background: #fff;
+      border: 1px solid rgba(20,19,17,.08);
+      border-radius: 20px;
+      padding: 20px 16px 16px;
+    }
+    .dot-opt:hover { border-color: rgba(20,19,17,.22); }
+    .dot-opt.is-on {
+      border-color: var(--ink);
+      box-shadow: inset 0 0 0 1px var(--ink);
+    }
+    .dot-opt .preview {
+      display: block;
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 800;
+      letter-spacing: -.05em;
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+    .dot-opt .preview i {
+      font-style: normal;
+      color: var(--opt);
+    }
+    .dot-opt strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .dot-opt em {
+      display: block;
+      font-style: normal;
+      font-size: 11px;
+      font-weight: 600;
+      opacity: .5;
+      margin: 2px 0 8px;
+    }
+    .dot-opt p {
+      font-size: 13px;
+      opacity: .7;
+      line-height: 1.35;
+    }
+    .icon {
+      width: 112px; height: 112px; border-radius: 25%; overflow: hidden; flex: none;
+    }
+    .icon.sm { width: 32px; height: 32px; border-radius: 8px; }
+    .icon.md { width: 56px; height: 56px; border-radius: 14px; }
+    .wordmark { font-size: clamp(56px, 9vw, 92px); font-weight: 800; letter-spacing: -.05em; line-height: 1; }
+    .dot { color: var(--accent); }
+    .play-gallery { margin-top: 8px; text-align: center; }
+    .play-gallery h3 { margin-bottom: 8px; }
+    .play-gallery .note { margin-left: auto; margin-right: auto; }
+    .play-strip {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      margin: 20px auto 0;
+      border-radius: 24px;
+      border: 4px solid #141311;
+      background: #141311;
+    }
+    .mood-gallery { margin-top: 64px; }
+    .mood-gallery > .kicker,
+    .mood-gallery > h3 { text-align: center; }
+    .mood-gallery > .note {
+      text-align: center;
+      margin: 0 auto 20px;
+    }
+    .photo-hero {
+      position: relative;
+      margin: 8px 0 28px;
+      overflow: hidden;
+      cursor: pointer;
+      outline: none;
+    }
+    .photo-hero img {
+      width: 100%;
+      height: min(68vh, 640px);
+      object-fit: cover;
+      display: block;
+    }
+    .photo-pair {
+      display: grid;
+      grid-template-columns: 1.3fr .78fr;
+      gap: 8px;
+      margin: 8px 0 28px;
+      align-items: stretch;
+    }
+    .photo-pair .photo-hero { margin: 0; height: 100%; }
+    .photo-pair .photo-hero img { height: min(72vh, 720px); }
+    .mosaic {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: minmax(120px, 16vw);
+      gap: 8px;
+    }
+    .mosaic figure {
+      position: relative;
+      margin: 0;
+      overflow: hidden;
+      cursor: pointer;
+      outline: none;
+    }
+    .mosaic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border: 0;
+    }
+    .mosaic figcaption,
+    .photo-hero figcaption {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #F3EEE4;
+      background: linear-gradient(180deg, transparent 45%, rgba(20,19,17,.8));
+      opacity: 0;
+      transition: opacity .2s ease;
+      text-align: left;
+      pointer-events: none;
+    }
+    .mosaic figure:hover figcaption,
+    .mosaic figure:focus-visible figcaption,
+    .photo-hero:hover figcaption,
+    .photo-hero:focus-visible figcaption {
+      opacity: 1;
+    }
+    .mosaic-brand figure:nth-child(1) { grid-column: 1 / 3; grid-row: 1 / 3; }
+    .mosaic-brand figure:nth-child(2) { grid-column: 3 / 5; grid-row: 1 / 2; }
+    .mosaic-brand figure:nth-child(3) { grid-column: 3 / 4; grid-row: 2 / 3; }
+    .mosaic-brand figure:nth-child(4) { grid-column: 4 / 5; grid-row: 2 / 3; }
+    .mosaic-brand figure:nth-child(5) { grid-column: 1 / 3; grid-row: 3 / 4; }
+    .mosaic-brand figure:nth-child(6) { grid-column: 3 / 5; grid-row: 3 / 4; }
+    .mosaic-ill {
+      grid-auto-rows: minmax(120px, 15vw);
+    }
+    .mosaic-ill figure:nth-child(1) { grid-column: 1 / 3; grid-row: 1 / 3; }
+    .mosaic-ill figure:nth-child(2) { grid-column: 3 / 5; grid-row: 1 / 2; }
+    .mosaic-ill figure:nth-child(3) { grid-column: 3 / 4; grid-row: 2 / 4; }
+    .mosaic-ill figure:nth-child(4) { grid-column: 4 / 5; grid-row: 2 / 3; }
+    .mosaic-ill figure:nth-child(5) { grid-column: 1 / 3; grid-row: 3 / 4; }
+    .mosaic-ill figure:nth-child(6) { grid-column: 4 / 5; grid-row: 3 / 4; }
+    .lb {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(20,19,17,.94);
+      display: grid;
+      place-items: center;
+      padding: 48px 72px 64px;
+    }
+    .lb[hidden] { display: none; }
+    html.lb-open { overflow: hidden; }
+    .lb-img {
+      max-width: min(92vw, 1400px);
+      max-height: calc(100vh - 120px);
+      object-fit: contain;
+      box-shadow: 0 24px 80px rgba(0,0,0,.35);
+    }
+    .lb-cap {
+      position: absolute;
+      left: 0; right: 0; bottom: 22px;
+      text-align: center;
+      color: var(--paper);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .lb-close, .lb-prev, .lb-next {
+      position: absolute;
+      border: 0;
+      background: transparent;
+      color: var(--paper);
+      cursor: pointer;
+      font: inherit;
+    }
+    .lb-close {
+      top: 16px; right: 20px;
+      font-size: 32px;
+      line-height: 1;
+      padding: 8px 12px;
+    }
+    .lb-prev, .lb-next {
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 48px;
+      line-height: 1;
+      padding: 12px 16px;
+      opacity: .85;
+    }
+    .lb-prev { left: 8px; }
+    .lb-next { right: 8px; }
+    .lb-prev:hover, .lb-next:hover, .lb-close:hover { opacity: 1; }
+    .roles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .role {
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 10px 6px 6px; border-radius: 999px;
+      background: #fff; border: 1px solid rgba(20,19,17,.08);
+      font-size: 12px; font-weight: 600;
+    }
+    .role i { width: 14px; height: 14px; border-radius: 50%; display: block; }
+    .swatches { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+    .swatch {
+      width: 92px; border-radius: 14px; overflow: hidden;
+      border: 1px solid rgba(20,19,17,.08); background: #fff;
+    }
+    .swatch i { display: block; height: 64px; }
+    .swatch span { display: block; padding: 8px 10px; font-size: 11px; font-weight: 600; }
+    .usage { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: start; }
+    .store {
+      background: #fff; border-radius: 24px; padding: 22px;
+      border: 1px solid rgba(20,19,17,.08);
+    }
+    .store-head { display: flex; gap: 14px; align-items: center; }
+    .store-head h4 { font-size: 20px; }
+    .store-head p { font-size: 13px; opacity: .6; }
+    .stars { font-size: 13px; margin-top: 4px; }
+    .shots { display: flex; gap: 10px; margin-top: 18px; overflow: auto; padding-bottom: 4px; }
+    .phone {
+      width: 168px; height: 298px; border-radius: 22px; flex: none;
+      padding: 10px 12px 16px; position: relative; overflow: hidden;
+      border: 3px solid rgba(20,19,17,.16);
+    }
+    .status {
+      display: flex; justify-content: space-between; font-size: 9px; font-weight: 700;
+      margin-bottom: 14px; opacity: .7;
+    }
+    .phone h5 { font-size: 22px; letter-spacing: -.04em; line-height: .95; font-weight: 800; }
+    .phone .sub { font-size: 11px; margin: 10px 0 14px; opacity: .7; }
+    .chip, .task, .btn {
+      border-radius: 999px; font-size: 10px; font-weight: 700;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+    .chip { padding: 4px 8px; background: rgba(20,19,17,.08); }
+    .task {
+      display: block; width: 100%; text-align: left; padding: 8px 10px;
+      margin-bottom: 6px; border-radius: 10px; font-size: 10px;
+    }
+    .btn {
+      display: block; width: 100%; text-align: center; padding: 9px;
+      margin-top: auto; position: absolute; left: 12px; right: 12px; bottom: 14px;
+      width: calc(100% - 24px);
+      background: var(--accent);
+      color: #fff;
+    }
+    .swatch .fill-accent, .role .fill-accent { background: var(--accent); }
+    .sizes { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-top: 18px; }
+    .note { font-size: 14px; opacity: .7; max-width: 520px; }
+    footer { padding: 48px 0 80px; font-size: 13px; opacity: .55; }
+    .a { background: var(--paper); color: var(--ink); }
+    .type-row { margin-top: 8px; font-size: 15px; opacity: .75; }
+    .type-spec {
+      margin-top: 32px;
+      display: grid;
+      gap: 28px;
+    }
+    .type-spec .spec {
+      border-top: 1px solid rgba(20,19,17,.1);
+      padding-top: 14px;
+    }
+    .type-spec .spec-meta {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      opacity: .42;
+      margin-bottom: 10px;
+    }
+    .type-spec .display {
+      font-size: clamp(40px, 6.4vw, 72px);
+      font-weight: 800;
+      letter-spacing: -.045em;
+      line-height: .94;
+    }
+    .type-spec .headline {
+      font-size: clamp(26px, 3.2vw, 40px);
+      font-weight: 600;
+      letter-spacing: -.03em;
+      line-height: 1.12;
+    }
+    .type-spec .body {
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.55;
+      max-width: 640px;
+      opacity: .82;
+    }
+    .dot-intro {
+      background: var(--paper);
+      padding: 20px 20px 12px;
+    }
+    .dot-frame {
+      position: relative;
+      width: min(1200px, 100%);
+      margin: 0 auto;
+      height: min(68vh, 640px);
+      min-height: 280px;
+      border-radius: 28px;
+      overflow: hidden;
+      background: var(--paper);
+    }
+    .dot-frame canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    @media (max-width: 800px) {
+      html, body { overflow-x: hidden; }
+      .wrap { width: calc(100% - 28px); }
+      .hero-meta { flex-wrap: wrap; gap: 12px 20px; }
+      .type-spec .display { overflow-wrap: anywhere; }
+      .wordmark { max-width: 100%; }
+      nav {
+        flex-wrap: nowrap;
+        gap: 2px;
+        font-size: 12px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 10px 12px;
+        padding-left: max(12px, env(safe-area-inset-left));
+        padding-right: max(12px, env(safe-area-inset-right));
+      }
+      nav::-webkit-scrollbar { display: none; }
+      nav .brand { font-size: 16px; margin-right: 8px; flex: none; }
+      nav a { padding: 8px 10px; white-space: nowrap; flex: none; }
+      section { padding: 56px 0; scroll-margin-top: 52px; }
+      .hero { padding: 24px 0 40px; }
+      .hero p { font-size: 17px; }
+      .hero-meta { margin-top: 28px; }
+      .kicker { margin-bottom: 16px; }
+      h2 { font-size: clamp(24px, 7vw, 36px); }
+      .lockup { gap: 16px; }
+      .lockup-compare { grid-template-columns: 1fr; }
+      .sketch-grid { grid-template-columns: 1fr 1fr; }
+      .icon { width: 80px; height: 80px; }
+      .wordmark { font-size: clamp(40px, 14vw, 72px); }
+      .type-spec .display { font-size: clamp(26px, 8vw, 48px); }
+      .type-spec .headline { font-size: clamp(22px, 6vw, 32px); }
+      .type-spec .body { font-size: 16px; }
+      .mood-gallery { margin-top: 44px; }
+      .mood-gallery > .note { max-width: none; }
+      .photo-pair { grid-template-columns: 1fr; }
+      .photo-pair .photo-hero img { height: min(48vh, 420px); }
+      .photo-pair .photo-hero-vert img { height: min(72vh, 640px); }
+      .concept .wrap { gap: 32px; }
+      .dot-frame { height: 42vh; min-height: 220px; border-radius: 20px; }
+      .dot-intro { padding: 12px 12px 8px; }
+      .dot-picker { grid-template-columns: 1fr 1fr; }
+      .dot-opt:last-child { grid-column: 1 / -1; }
+      .grid-2, .usage { grid-template-columns: 1fr; }
+      .swatches { gap: 8px; }
+      .swatch { width: calc(50% - 6px); max-width: 160px; }
+      .mosaic {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: minmax(120px, 28vw);
+        gap: 6px;
+      }
+      .mosaic figure {
+        grid-column: auto !important;
+        grid-row: auto !important;
+      }
+      .mosaic figure:first-child {
+        grid-column: 1 / -1 !important;
+        grid-row: span 2 !important;
+      }
+      .mosaic figcaption,
+      .photo-hero figcaption {
+        opacity: 1;
+        padding: 10px;
+        font-size: 12px;
+        background: linear-gradient(180deg, transparent 55%, rgba(20,19,17,.72));
+      }
+      .play-strip { border-radius: 16px; border-width: 3px; }
+      .shots { -webkit-overflow-scrolling: touch; }
+      .lb {
+        padding: 56px 8px 64px;
+        padding-top: max(56px, env(safe-area-inset-top));
+        padding-bottom: max(64px, env(safe-area-inset-bottom));
+      }
+      .lb-img { max-width: 100%; max-height: calc(100vh - 150px); }
+      .lb-prev, .lb-next { font-size: 36px; padding: 20px 10px; }
+      .lb-close { top: max(8px, env(safe-area-inset-top)); }
+      footer { padding: 28px 0 max(40px, env(safe-area-inset-bottom)); font-size: 12px; }
+    }
+    @media print {
+      nav { display: none; }
+      .dot-intro { display: none; }
+      .hero, .concept { break-after: page; min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <nav id="site-nav">
+    <div class="brand">Done<span class="dot">.</span></div>
+    <a href="mark.html">Знак D.</a>
+    <a href="word.html">Done.</a>
+    <a href="#brief">Бриф</a>
+    <a href="#style">Знак</a>
+    <a href="#dot-color">Цвет</a>
+    <a href="#store">Стор</a>
+    <a href="#brand">Носители</a>
+    <a href="#ill">Иллюстрации</a>
+    <a href="#photo">Фото</a>
+  </nav>
+
+  <section class="dot-intro" aria-label="Done.">
+    <div class="dot-frame">
+      <canvas id="dot-canvas"></canvas>
+    </div>
+  </section>
+
+  <header class="hero wrap">
+    <div class="kicker">Фирменный стиль · Period</div>
+    <h1>Need something done?<br>Done<span class="dot">.</span></h1>
+    <p>Done — gets things done. Фирстиль Period: точка как знак закрытой задачи. Аналог YouDo, но про результат, а не про процесс.</p>
+    <div class="hero-meta">
+      <span>Август 2026</span>
+      <span>Period</span>
+      <span>Иконка · Wordmark · Google Play</span>
+    </div>
+  </header>
+
+  <section id="brief">
+    <div class="wrap">
+      <div class="kicker">Позиционирование</div>
+      <h2>YouDo обещает, что кто-то сделает.<br>Done обещает, что уже сделано.</h2>
+      <p class="lead">Биржа услуг. Заказчик ставит задачу, исполнители откликаются. Имя и слоган держат одну идею: закрытая задача, точка в конце предложения.</p>
+      <div class="grid-2">
+        <div class="card">
+          <strong>Слоган</strong>
+          <h3>Need something done? Done.</h3>
+          <p>Вопрос и ответ одним словом. Имя — и ответ, и результат.</p>
+        </div>
+        <div class="card">
+          <strong>Не копируем YouDo</strong>
+          <h3>Свой цвет, свой знак</h3>
+          <p>Оранжевый YouDo не трогаем. Галочка — общий жест «готово», поэтому знак — точка, не check.</p>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:24px">
+        <div class="card">
+          <strong>YouDo</strong>
+          <h3>Биржа и побег</h3>
+          <p>Смайл, громкий оранж, «5 млн исполнителей». Слоган: дела делаются, пока ты занимаешься любимым. Человек в рекламе — тот, кого нет дома. Исполнитель — ресурс площадки.</p>
+        </div>
+        <div class="card">
+          <strong>Done</strong>
+          <h3>Два человека, точка</h3>
+          <p>Не смайл и не галочка — точка, как в речи: всё, закрыли. Кадр: мастер и тот, кому сделали, смотрят на результат. Не в камеру, не на витрину.</p>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:24px">
+        <div class="card">
+          <strong>Концепт</strong>
+          <h3>Period про людей</h3>
+          <p>Точка остаётся знаком. Не площадь и не мебельный каталог — передача коробки, рабочий кран, чай после сборки. Имя Done. — ответ в разговоре. Слоган: Need something done? Done.</p>
+        </div>
+        <div class="card">
+          <strong>Цвет</strong>
+          <h3>Дом и кожа</h3>
+          <p>Paper, Ink, Stone — квартира, голос, глина. Акцент Clay: руки и тепло, не витрина. Оранж YouDo не трогаем. Copper читается как фурнитура. Brick — приглушённый YouDo. Indigo — банк.</p>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:24px">
+        <div class="card">
+          <strong>Цвет · решили</strong>
+          <h3>Только тёплые</h3>
+          <p>Мир бренда тёплый: крем, дерево, кожа, вечерний свет. Холодный Indigo с стола — банк, не человек у двери. Громкий оранж YouDo тоже не берём: это витрина, не дом.</p>
+        </div>
+        <div class="card">
+          <strong>Цвет · ещё смотрим</strong>
+          <h3>Какой именно акцент</h3>
+          <p>Clay, Copper, Brick, Wine — все тёплые, характер разный. Clay ближе к коже, Copper к мебели, Brick к YouDo, Wine к вечеру. Пока не фиксируем: кликай в блоке цвета и смотри точку вживую.</p>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:24px">
+        <div class="card">
+          <strong>Знак · круг</strong>
+          <h3>Точка в речи</h3>
+          <p>Круг — настоящая точка: «всё, закрыли». Ближе к человеку и к Outfit. В сторе может читаться как обычный dot. Это основной Period, его не убираем.</p>
+        </div>
+        <div class="card">
+          <strong>Знак · квадрат</strong>
+          <h3>Закрытая коробка</h3>
+          <p>Квадрат — уже не буква, а знак: посылка, закрытый слот. Сильнее как лого, дальше от пунктуации. Риск: пиксель или галочка-кузен. Смотрим рядом, не вместо.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="concept a" id="style">
+    <div class="wrap">
+      <div class="kicker">Period</div>
+      <div class="lockup-compare">
+        <div class="lockup-block">
+          <div class="lockup">
+            <img class="icon" src="logos/icon-a.svg" alt="Иконка Done Period, круг" />
+            <div class="wordmark">Done<span class="dot">.</span></div>
+          </div>
+          <p class="note lockup-note">Круг — точка из Outfit ExtraBold. Законченное предложение.</p>
+        </div>
+        <div class="lockup-block">
+          <div class="lockup">
+            <img class="icon" src="logos/icon-a-square.svg" alt="Иконка Done Period, квадрат" />
+            <div class="wordmark">Done<span class="dot-sq" aria-hidden="true"></span></div>
+          </div>
+          <p class="note lockup-note">Квадрат — отдельный вариант. Коробка, не буква. Основной круг не трогаем.</p>
+        </div>
+      </div>
+
+      <div class="logo-sketches" id="logo-sketches">
+        <div class="kicker">Варианты точки</div>
+        <h3>Как ещё можно</h3>
+        <p class="note">Наброски. Круг и квадрат выше остаются. Точка в карточках красится вместе с акцентом.</p>
+        <div class="sketch-grid">
+          <figure class="sketch">
+            <div class="sketch-art">Done<span class="dot">.</span></div>
+            <figcaption>Буква · как сейчас</figcaption>
+          </figure>
+          <figure class="sketch">
+            <div class="sketch-art">Done<span class="p-big">.</span></div>
+            <figcaption>Крупная · знак, не пунктуация</figcaption>
+          </figure>
+          <figure class="sketch">
+            <div class="sketch-art">Done<span class="p-disc" aria-hidden="true"></span></div>
+            <figcaption>Диск · точка отдельно от слова</figcaption>
+          </figure>
+          <figure class="sketch">
+            <div class="sketch-art">Done<span class="p-ring" aria-hidden="true"></span></div>
+            <figcaption>Кольцо · открытая точка</figcaption>
+          </figure>
+          <figure class="sketch">
+            <div class="sketch-art">Done<span class="p-cap" aria-hidden="true"></span></div>
+            <figcaption>В рост · точка как буква</figcaption>
+          </figure>
+          <figure class="sketch">
+            <div class="sketch-art">Done<span class="p-high">.</span></div>
+            <figcaption>Сверху · как точка над i</figcaption>
+          </figure>
+          <figure class="sketch">
+            <div class="sketch-art"><span class="wm-stack">Done<span class="p-under" aria-hidden="true"></span></span></div>
+            <figcaption>Стопка · слово, потом точка</figcaption>
+          </figure>
+          <figure class="sketch">
+            <div class="sketch-art">Done<img class="icon-as-dot" src="logos/icon-a.svg" alt="" /></div>
+            <figcaption>Знак-точка · иконка вместо точки</figcaption>
+          </figure>
+          <figure class="sketch">
+            <div class="sketch-art"><span class="p-lead">.</span>Done</div>
+            <figcaption>Спереди · точка начинает имя</figcaption>
+          </figure>
+          <figure class="sketch">
+            <div class="sketch-art">Done<span class="p-soft" aria-hidden="true"></span></div>
+            <figcaption>Мягкий квадрат · между кругом и углом</figcaption>
+          </figure>
+          <figure class="sketch">
+            <div class="sketch-art"><span class="qa-mark"><span class="q">Done?</span><span>Done<span class="dot">.</span></span></span></div>
+            <figcaption>Вопрос — ответ</figcaption>
+          </figure>
+          <figure class="sketch is-ink">
+            <div class="sketch-art">Done<span class="neg-dot" aria-hidden="true"><i></i></span></div>
+            <figcaption>Знак в конце · иконка как точка</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="dot-color" id="dot-color">
+        <div class="kicker">Цвет точки</div>
+        <h3>Кликни вариант</h3>
+        <p class="note">Мир бренда — крем и ink. Меняется только акцент: сетка, точка в Done., кнопки. Для человека берём Clay.</p>
+        <div class="dot-picker">
+          <button class="dot-opt is-on" type="button" data-accent="clay" style="--opt:#C27856">
+            <span class="preview">Done<i>.</i></span>
+            <strong>Clay</strong>
+            <em>Для человека · #C27856</em>
+            <p>Глина и кожа. Тепло, не оранж рынка.</p>
+          </button>
+          <button class="dot-opt" type="button" data-accent="copper" style="--opt:#B56A3A">
+            <span class="preview">Done<i>.</i></span>
+            <strong>Copper</strong>
+            <em>Мебель · #B56A3A</em>
+            <p>Тёплый, но читается как фурнитура.</p>
+          </button>
+          <button class="dot-opt" type="button" data-accent="ink" style="--opt:#141311">
+            <span class="preview">Done<i>.</i></span>
+            <strong>Ink</strong>
+            <em>Как буква · #141311</em>
+            <p>Точка — часть слова, не бейдж.</p>
+          </button>
+          <button class="dot-opt" type="button" data-accent="brick" style="--opt:#C24B3A">
+            <span class="preview">Done<i>.</i></span>
+            <strong>Brick</strong>
+            <em>#C24B3A</em>
+            <p>Злее Clay. Рядом с оранжем YouDo.</p>
+          </button>
+          <button class="dot-opt" type="button" data-accent="wine" style="--opt:#7A2E38">
+            <span class="preview">Done<i>.</i></span>
+            <strong>Wine</strong>
+            <em>#7A2E38</em>
+            <p>Закрыто, вечер, далеко от YouDo.</p>
+          </button>
+          <button class="dot-opt" type="button" data-accent="indigo" style="--opt:#1E3A4C">
+            <span class="preview">Done<i>.</i></span>
+            <strong>Indigo</strong>
+            <em>#1E3A4C</em>
+            <p>Холодный акцент, обложка, не услуги-оранж.</p>
+          </button>
+        </div>
+      </div>
+      <div class="swatches">
+        <div class="swatch"><i style="background:#141311"></i><span>Ink #141311</span></div>
+        <div class="swatch"><i style="background:#F3EEE4"></i><span>Paper #F3EEE4</span></div>
+        <div class="swatch"><i style="background:#C9C0B3"></i><span>Stone #C9C0B3</span></div>
+        <div class="swatch"><i class="fill-accent"></i><span data-accent-label>Clay #C27856</span></div>
+        <div class="swatch"><i style="background:#FFFFFF"></i><span>White</span></div>
+      </div>
+      <div class="roles">
+        <span class="role"><i style="background:#141311"></i>Ink — текст и знак</span>
+        <span class="role"><i style="background:#F3EEE4"></i>Paper — фон экрана</span>
+        <span class="role"><i style="background:#C9C0B3"></i>Stone — чипы и вторичное</span>
+        <span class="role"><i class="fill-accent"></i><span data-accent-role>Clay — единственный CTA</span></span>
+        <span class="role"><i style="background:#FFFFFF;border:1px solid rgba(20,19,17,.16)"></i>White — карточки</span>
+      </div>
+      <div class="type-spec">
+        <div class="spec">
+          <div class="spec-meta">Заголовок 1 · Outfit ExtraBold 800</div>
+          <p class="display">Need something done? Done<span class="dot">.</span></p>
+        </div>
+        <div class="spec">
+          <div class="spec-meta">Заголовок 2 · Outfit SemiBold 600</div>
+          <p class="headline">Задача закрыта в 14:32</p>
+        </div>
+        <div class="spec">
+          <div class="spec-meta">Текст · Outfit Medium 500</div>
+          <p class="body">Сантехник, уборка, доставка — до результата. Когда работа закончена, ставим точку. Короткие статусы: создана, в работе, закрыта.</p>
+        </div>
+      </div>
+      <div class="sizes">
+        <img class="icon" src="logos/icon-a.svg" alt="" />
+        <img class="icon md" src="logos/icon-a.svg" alt="" />
+        <img class="icon sm" src="logos/icon-a.svg" alt="" />
+        <span class="note">Круг · 32 px</span>
+        <img class="icon" src="logos/icon-a-square.svg" alt="" />
+        <img class="icon md" src="logos/icon-a-square.svg" alt="" />
+        <img class="icon sm" src="logos/icon-a-square.svg" alt="" />
+        <span class="note">Квадрат · 32 px</span>
+      </div>
+      <div class="usage" style="margin-top:40px">
+        <div class="store">
+          <div class="store-head">
+            <img class="icon md" src="logos/icon-a.svg" alt="" />
+            <div>
+              <h4>Done</h4>
+              <p>Need something done? Done.</p>
+              <div class="stars">4,9 · 12 тыс. отзывов · Инструменты</div>
+            </div>
+          </div>
+          <div class="shots">
+            <article class="phone" style="background:#F3EEE4;color:#141311">
+              <div class="status"><span>14:32</span><span>5G</span></div>
+              <h5>Need something done? Done<span class="dot">.</span></h5>
+              <p class="sub">Сантехник, уборка, доставка — до результата.</p>
+              <div class="chips">
+                <span class="chip" style="background:#C9C0B3;color:#141311">Ремонт</span>
+                <span class="chip" style="background:#C9C0B3;color:#141311">Клининг</span>
+                <span class="chip" style="background:#C9C0B3;color:#141311">Курьер</span>
+              </div>
+              <span class="btn">Создать задачу</span>
+            </article>
+            <article class="phone" style="background:#141311;color:#F3EEE4">
+              <div class="status"><span>14:32</span><span>5G</span></div>
+              <h5>Новая задача</h5>
+              <p class="sub">Что нужно сделать?</p>
+              <span class="task" style="background:#2A2824;color:#F3EEE4">Починить смеситель</span>
+              <span class="task" style="background:#2A2824;color:#F3EEE4">Уборка 2к сегодня</span>
+              <span class="task" style="background:#2A2824;color:#C9C0B3">Забрать посылку</span>
+              <span class="btn">Дальше</span>
+            </article>
+          </div>
+        </div>
+        <div>
+          <h3>Почему Period</h3>
+          <p class="note" data-accent-why>Точка = «закрыто», как в разговоре. Clay — тепло человека на кнопке, не оранж биржи и не мебельный коричневый.</p>
+        </div>
+      </div>
+
+      <div class="play-gallery" id="store">
+        <div class="kicker">Google Play · расширенные скриншоты</div>
+        <h3>Как реальный интерфейс</h3>
+        <p class="note" style="margin-bottom:16px">Один кадр для стора: лента как в Google Play — дом, новая задача, отклики.</p>
+        <img class="play-strip" src="assets/ui-a-play-strip.png" alt="Лента скриншотов как в Google Play" />
+      </div>
+
+      <div class="mood-gallery" id="brand">
+        <div class="kicker">Брендирование</div>
+        <h3>Лого на носителях</h3>
+        <p class="note">Done. и точка-иконка на сумке, машине, телефоне, визитке, вывеске и посылке.</p>
+        <div class="mosaic mosaic-brand" data-gallery="brand">
+          <figure tabindex="0">
+            <img src="assets/brand-a-tote.png" alt="Шоппер Done." />
+            <figcaption>Шоппер</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/brand-a-van.png" alt="Фургон курьера Done." />
+            <figcaption>Курьерский фургон</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/brand-a-phone.png" alt="Иконка Done. на домашнем экране" />
+            <figcaption>Иконка на домашнем экране</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/brand-a-card.png" alt="Визитки Done." />
+            <figcaption>Визитка</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/brand-a-sign.png" alt="Пункт Done. Часы работы на стекле" />
+            <figcaption>Вывеска пункта</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/brand-a-pack.png" alt="Посылка со штампом Done." />
+            <figcaption>Посылка</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="mood-gallery" id="ill">
+        <div class="kicker">Иллюстрации</div>
+        <h3>Эмоциональный флат</h3>
+        <p class="note">Не процесс «кто-то сделает», а момент «уже сделано»: облегчение, передача, тишина дома, точка.</p>
+        <div class="mosaic mosaic-ill" data-gallery="ill">
+          <figure tabindex="0">
+            <img src="assets/ill-a-relief.png" alt="Смеситель починен" />
+            <figcaption>Смеситель закрыт</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/ill-a-courier.png" alt="Курьер у двери" />
+            <figcaption>Передача</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/ill-a-home.png" alt="Квартира после уборки" />
+            <figcaption>Дом готов</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/ill-a-period.png" alt="Точка как скульптура" />
+            <figcaption>Точка — знак закрыто</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/ill-a-together.png" alt="Собранный шкаф и чай" />
+            <figcaption>Собрали — можно чай</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/ill-a-evening.png" alt="Вечер, когда всё сделано" />
+            <figcaption>Всё сделано</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="mood-gallery" id="photo-ill">
+        <div class="kicker">Фото по иллюстрациям</div>
+        <h3>Тот же сюжет — живой кадр</h3>
+        <p class="note">Флат остаётся как есть. Ниже — те же шесть сцен, снятые как фото: крем, дерево, свет слева, лёгкое зерно.</p>
+        <div class="mosaic mosaic-ill" data-gallery="photo-from-ill">
+          <figure tabindex="0">
+            <img src="assets/photo-from-ill-relief.jpg" alt="Два человека смотрят на починенный смеситель" />
+            <figcaption>Смеситель закрыт</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/photo-from-ill-courier.jpg" alt="Курьер передаёт коробку женщине в открытой двери" />
+            <figcaption>Передача</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/photo-from-ill-home.jpg" alt="Женщина тянется у окна в чистой квартире" />
+            <figcaption>Дом готов</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/photo-from-ill-period.jpg" alt="Чёрный диск-точка на площади" />
+            <figcaption>Точка — знак закрыто</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/photo-from-ill-together.jpg" alt="Двое на полу с чаем после сборки" />
+            <figcaption>Собрали — можно чай</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/photo-from-ill-evening.jpg" alt="Мужчина на диване смотрит на закат" />
+            <figcaption>Всё сделано</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="mood-gallery" id="photo">
+        <div class="kicker">Фото</div>
+        <h3>Тишина после</h3>
+        <p class="note">Свет и фактура как в живом интерьере. Сначала кадры без лица — след задачи. Ниже — те же сцены с людьми.</p>
+        <div class="photo-pair" data-gallery="photo-ad">
+          <figure class="photo-hero" tabindex="0">
+            <img src="assets/photo-a-delivery-ad.jpg" alt="Курьер со спины передаёт коробку, девушка в открытой двери улыбается и принимает доставку" />
+            <figcaption>Доставка</figcaption>
+          </figure>
+          <figure class="photo-hero photo-hero-vert" tabindex="0">
+            <img src="assets/photo-a-delivery-ad-vert.jpg" alt="Вертикальный кадр: курьер со спины, девушка принимает доставку в открытой двери" />
+            <figcaption>Доставка · вертикаль</figcaption>
+          </figure>
+        </div>
+        <div class="mosaic mosaic-ill" data-gallery="photo">
+          <figure tabindex="0">
+            <img src="assets/photo-a-tap.jpg" alt="Смеситель, капля, ключ на тряпке — работа закрыта" />
+            <figcaption>Кран закрыт</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/photo-a-door.jpg" alt="Коробка у приоткрытой двери, курьер уже ушёл" />
+            <figcaption>Передача</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/photo-a-room.jpg" alt="Комната после уборки, пылесос выключен" />
+            <figcaption>Дом готов</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/photo-a-sheet.jpg" alt="Наряд закрыт в 14:32, точка на бумаге" />
+            <figcaption>Закрыта в 14:32</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/photo-a-tea.jpg" alt="Чай на столе, ключ-шестигранник, шкаф собран" />
+            <figcaption>Собрали — можно чай</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/photo-a-evening.jpg" alt="Вечер, всё сделано" />
+            <figcaption>Всё сделано</figcaption>
+          </figure>
+        </div>
+        <h3 style="margin-top:36px">С людьми</h3>
+        <p class="note">Те же закрытые задачи, человек в кадре. Не смотрит в камеру: спина, профиль, последние руки.</p>
+        <div class="mosaic mosaic-ill" data-gallery="photo-people">
+          <figure tabindex="0">
+            <img src="assets/photo-a-tap-people.jpg" alt="Сантехник закрывает смеситель, не смотрит в камеру" />
+            <figcaption>Кран закрыт</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/photo-a-door-people.jpg" alt="Передача коробки в дверях" />
+            <figcaption>Передача</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/photo-a-room-people.jpg" alt="После уборки, пылесос выключают" />
+            <figcaption>Дом готов</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/photo-a-sheet-people.jpg" alt="Человек закрывает наряд в 14:32" />
+            <figcaption>Закрыта в 14:32</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/photo-a-tea-people.jpg" alt="После сборки шкафа — чай" />
+            <figcaption>Собрали — можно чай</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/photo-a-evening-people.jpg" alt="Вечер, когда всё сделано" />
+            <figcaption>Всё сделано</figcaption>
+          </figure>
+        </div>
+        <h3 style="margin-top:36px">Исполнитель и заказчик</h3>
+        <p class="note">Один жест на двоих после закрытой задачи: смотрят на результат, не в камеру. Кто-то уже уходит, кто-то ещё проверяет.</p>
+        <div class="mosaic mosaic-ill" data-gallery="photo-duo">
+          <figure tabindex="0">
+            <img src="assets/photo-a-tap-duo.jpg" alt="Сантехник и заказчица вместе проверяют кран" />
+            <figcaption>Проверили кран</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/photo-a-door-duo.jpg" alt="Курьер и заказчик держат коробку вместе" />
+            <figcaption>Передали</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/photo-a-room-duo.jpg" alt="Клинер собирает пылесос, заказчик смотрит на чистую комнату" />
+            <figcaption>Комната сдана</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/photo-a-sheet-duo.jpg" alt="Вдвоём закрывают наряд, ключи на столе" />
+            <figcaption>Закрыли в 14:32</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/photo-a-tea-duo.jpg" alt="Исполнитель и заказчик пьют чай после сборки" />
+            <figcaption>Чай после сборки</figcaption>
+          </figure>
+          <figure tabindex="0">
+            <img src="assets/photo-a-evening-duo.jpg" alt="Исполнитель уходит, заказчик провожает" />
+            <figcaption>Проводили</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap">Done · Period</footer>
+
+  <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Просмотр кадра">
+    <button class="lb-close" type="button" aria-label="Закрыть">×</button>
+    <button class="lb-prev" type="button" aria-label="Назад">‹</button>
+    <img class="lb-img" alt="" />
+    <button class="lb-next" type="button" aria-label="Вперёд">›</button>
+    <p class="lb-cap"></p>
+  </div>
+  <script>
+    (function () {
+      var lb = document.getElementById("lb");
+      var picture = lb.querySelector(".lb-img");
+      var cap = lb.querySelector(".lb-cap");
+      var items = [];
+      var index = 0;
+      var scrollY = 0;
+      var activeFigure = null;
+
+      function slides(figure) {
+        var gallery = figure.closest("[data-gallery]");
+        return Array.prototype.map.call(gallery.querySelectorAll("figure"), function (node) {
+          var image = node.querySelector("img");
+          var label = node.querySelector("figcaption");
+          return {
+            src: image.getAttribute("src"),
+            alt: image.getAttribute("alt") || "",
+            cap: label ? label.textContent : ""
+          };
+        });
+      }
+
+      function show(next) {
+        index = (next + items.length) % items.length;
+        picture.src = items[index].src;
+        picture.alt = items[index].alt;
+        cap.textContent = items[index].cap;
+      }
+
+      function open(figure) {
+        var gallery = figure.closest("[data-gallery]");
+        var figures = gallery.querySelectorAll("figure");
+        items = slides(figure);
+        show(Array.prototype.indexOf.call(figures, figure));
+        activeFigure = figure;
+        scrollY = window.scrollY || document.documentElement.scrollTop;
+        lb.hidden = false;
+        document.documentElement.classList.add("lb-open");
+        document.body.style.position = "fixed";
+        document.body.style.top = "-" + scrollY + "px";
+        document.body.style.left = "0";
+        document.body.style.right = "0";
+        document.body.style.width = "100%";
+        document.body.style.overflow = "hidden";
+        lb.querySelector(".lb-close").focus();
+      }
+
+      function close() {
+        var restoreY = scrollY;
+        lb.hidden = true;
+        document.documentElement.classList.remove("lb-open");
+        document.body.style.position = "";
+        document.body.style.top = "";
+        document.body.style.left = "";
+        document.body.style.right = "";
+        document.body.style.width = "";
+        document.body.style.overflow = "";
+        window.scrollTo({ top: restoreY, left: 0, behavior: "auto" });
+        if (activeFigure) {
+          try { activeFigure.focus({ preventScroll: true }); }
+          catch (e) { activeFigure.focus(); }
+        }
+        activeFigure = null;
+      }
+
+      document.querySelectorAll("[data-gallery] figure").forEach(function (figure) {
+        figure.addEventListener("click", function () { open(figure); });
+        figure.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            open(figure);
+          }
+        });
+      });
+
+      lb.querySelector(".lb-close").addEventListener("click", close);
+      lb.querySelector(".lb-prev").addEventListener("click", function () { show(index - 1); });
+      lb.querySelector(".lb-next").addEventListener("click", function () { show(index + 1); });
+      lb.addEventListener("click", function (event) {
+        if (event.target === lb) close();
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (lb.hidden) return;
+        if (event.key === "Escape") close();
+        if (event.key === "ArrowLeft") show(index - 1);
+        if (event.key === "ArrowRight") show(index + 1);
+      });
+
+      var swipeX = 0;
+      lb.addEventListener("touchstart", function (event) {
+        if (event.changedTouches[0]) swipeX = event.changedTouches[0].clientX;
+      }, { passive: true });
+      lb.addEventListener("touchend", function (event) {
+        if (!event.changedTouches[0]) return;
+        var dx = event.changedTouches[0].clientX - swipeX;
+        if (dx > 50) show(index - 1);
+        else if (dx < -50) show(index + 1);
+      }, { passive: true });
+    })();
+
+    (function () {
+      var canvas = document.getElementById("dot-canvas");
+      if (!canvas) return;
+      var ctx = canvas.getContext("2d");
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var glyphs = {
+        D: ["11110","10001","10001","10001","10001","10001","11110"],
+        o: ["01110","10001","10001","10001","10001","10001","01110"],
+        n: ["10001","11001","10101","10011","10001","10001","10001"],
+        e: ["11111","10000","10000","11111","10000","10000","11111"],
+        ".": ["00","00","00","00","00","11","11"]
+      };
+      var layout = null;
+      var word = ["D", "o", "n", "e", "."];
+
+      function layoutBoard() {
+        var box = canvas.parentElement.getBoundingClientRect();
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(box.width * dpr));
+        canvas.height = Math.max(1, Math.floor(box.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var w = box.width;
+        var h = box.height;
+        var gap = w < 640 ? 16 : 22;
+        var cols = Math.max(22, Math.floor(w / gap));
+        var rows = Math.max(10, Math.floor(h / gap));
+        var cell = Math.min(w / cols, h / rows);
+        var pattern = [];
+        var period = [];
+        var cursor = 0;
+        word.forEach(function (ch) {
+          var g = glyphs[ch];
+          var gw = g[0].length;
+          var r, c;
+          for (r = 0; r < 7; r += 1) {
+            for (c = 0; c < gw; c += 1) {
+              if (g[r].charAt(c) !== "1") continue;
+              var point = { x: cursor + c, y: r };
+              if (ch === ".") period.push(point);
+              else pattern.push(point);
+            }
+          }
+          cursor += gw + 1;
+        });
+        var wordW = cursor - 1;
+        var ox = Math.floor((cols - wordW) / 2);
+        var oy = Math.floor((rows - 7) / 2);
+        var lit = {};
+        var periodLit = {};
+        var phase = {};
+        pattern.forEach(function (p) { lit[(p.x + ox) + "," + (p.y + oy)] = 1; });
+        period.forEach(function (p) { periodLit[(p.x + ox) + "," + (p.y + oy)] = 1; });
+        var row, col, key;
+        for (row = 0; row < rows; row += 1) {
+          for (col = 0; col < cols; col += 1) {
+            key = col + "," + row;
+            phase[key] = {
+              t: Math.random() * Math.PI * 2,
+              s: 0.0012 + Math.random() * 0.0018
+            };
+          }
+        }
+        layout = { w: w, h: h, cols: cols, rows: rows, cell: cell, lit: lit, periodLit: periodLit, phase: phase };
+      }
+
+      function accentRgb() {
+        var rgb = getComputedStyle(document.documentElement).getPropertyValue("--accent-rgb").trim();
+        return rgb || "181, 106, 58";
+      }
+
+      function dot(x, y, r, color, alpha) {
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(" + color + "," + alpha + ")";
+        ctx.fill();
+      }
+
+      function paint(time) {
+        if (!layout) return;
+        var cols = layout.cols;
+        var rows = layout.rows;
+        var cell = layout.cell;
+        var r = Math.max(6, cell * 0.38);
+        var ox = (layout.w - cols * cell) / 2 + cell / 2;
+        var oy = (layout.h - rows * cell) / 2 + cell / 2;
+        ctx.fillStyle = "#F3EEE4";
+        ctx.fillRect(0, 0, layout.w, layout.h);
+        var c, row, key, wave, alpha, p;
+        for (row = 0; row < rows; row += 1) {
+          for (c = 0; c < cols; c += 1) {
+            key = c + "," + row;
+            p = layout.phase[key];
+            wave = 0.5 + 0.5 * Math.sin(time * p.s + p.t);
+            if (layout.periodLit[key]) {
+              alpha = reduce ? 1 : 0.35 + 0.65 * wave;
+              dot(ox + c * cell, oy + row * cell, r, accentRgb(), alpha);
+            } else if (layout.lit[key]) {
+              alpha = reduce ? 1 : 0.35 + 0.65 * wave;
+              dot(ox + c * cell, oy + row * cell, r, "20,19,17", alpha);
+            } else {
+              alpha = reduce ? 0.1 : 0.05 + 0.16 * wave;
+              dot(ox + c * cell, oy + row * cell, r, "20,19,17", alpha);
+            }
+          }
+        }
+      }
+
+      var ticking = false;
+      function loop(now) {
+        paint(now);
+        if (!reduce) requestAnimationFrame(loop);
+      }
+
+      layoutBoard();
+      paint(0);
+      if (!reduce) requestAnimationFrame(loop);
+      window.addEventListener("resize", function () {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          layoutBoard();
+          paint(performance.now());
+          ticking = false;
+        });
+      });
+    })();
+
+    (function () {
+      var accents = {
+        clay: { label: "Clay #C27856", role: "Clay — единственный CTA", why: "Точка = «закрыто», как в разговоре. Clay — тепло человека на кнопке, не оранж биржи и не мебельный коричневый." },
+        copper: { label: "Copper #B56A3A", role: "Copper — единственный CTA", why: "Точка = «закрыто». Copper тёплый, но читается как фурнитура, не как человек." },
+        ink: { label: "Ink #141311", role: "Ink — точка и CTA", why: "Точка того же цвета, что буквы. Честнее, но холоднее: меньше «к человеку»." },
+        brick: { label: "Brick #C24B3A", role: "Brick — единственный CTA", why: "Точка = «закрыто». Brick злее Clay и ближе к красно-оранжу YouDo." },
+        wine: { label: "Wine #7A2E38", role: "Wine — единственный CTA", why: "Точка = «закрыто». Wine — вечер, далеко от YouDo и от тёплого человека." },
+        indigo: { label: "Indigo #1E3A4C", role: "Indigo — единственный CTA", why: "Точка = «закрыто». Indigo — обложка и банк, не услуги у двери." }
+      };
+      var root = document.documentElement;
+      var buttons = document.querySelectorAll(".dot-opt");
+      var label = document.querySelector("[data-accent-label]");
+      var role = document.querySelector("[data-accent-role]");
+      var why = document.querySelector("[data-accent-why]");
+
+      function apply(id) {
+        if (!accents[id]) id = "clay";
+        root.setAttribute("data-accent", id);
+        try { localStorage.setItem("done-period-accent-v2", id); } catch (e) {}
+        buttons.forEach(function (btn) {
+          btn.classList.toggle("is-on", btn.getAttribute("data-accent") === id);
+        });
+        var meta = accents[id];
+        if (label) label.textContent = meta.label;
+        if (role) role.textContent = meta.role;
+        if (why) why.textContent = meta.why;
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          apply(btn.getAttribute("data-accent"));
+        });
+      });
+
+      var saved = null;
+      try { saved = localStorage.getItem("done-period-accent-v2"); } catch (e) {}
+      apply(saved || root.getAttribute("data-accent") || "clay");
+    })();
+
+  </script>
+</body>
+</html>

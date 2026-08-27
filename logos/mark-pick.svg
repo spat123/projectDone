@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-label="Done mark, period in square plus D">
+  <rect width="900" height="560" fill="#141311"/>
+  <rect x="128" y="150" width="260" height="260" rx="74" fill="#C27856"/>
+  <circle cx="258" cy="280" r="54" fill="#F3EEE4"/>
+  <text x="422" y="392" font-family="Playfair Display, Georgia, serif" font-weight="900" font-size="268" fill="#F3EEE4">D</text>
+</svg>
