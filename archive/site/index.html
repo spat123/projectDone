@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Done. — Need something done?</title>
+  <link rel="icon" href="../logos/icon-a.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#home" data-open="home"><img src="../logos/Лого 2.svg" alt="Done." /></a>
+      <a class="nav is-on" href="#home" data-open="home">Главная</a>
+      <a class="nav" href="#services" data-open="services">Услуги</a>
+      <a class="nav" href="#pro" data-open="pro">Мастерам</a>
+      <a class="nav" href="#about" data-open="about">О Done</a>
+      <a class="nav" href="#dashboard" data-open="dashboard">Кабинет</a>
+      <a class="cta" href="task-new.html">Создать задачу</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="view is-on" data-view="home">
+      <div class="wrap">
+        <span class="kicker">Сервис короткого пути</span>
+        <h1>Need something<br>done<span class="dot">?</span> Done<span class="dot">.</span></h1>
+        <p class="lead">Опишите задачу своими словами. Три проверенных мастера с прозрачной ставкой — без аукциона и без торгов.</p>
+        <form class="ask" id="ask">
+          <input id="q" type="text" placeholder="Что нужно сделать?" autocomplete="off" />
+          <button class="cta" type="submit">Создать задачу</button>
+        </form>
+        <div class="chips">
+          <a class="chip" href="home.html">Дом и ремонт</a>
+          <a class="chip" href="cleaning.html">Клининг</a>
+          <a class="chip" href="delivery.html">Курьер</a>
+          <a class="chip" href="moving.html">Переезд</a>
+          <a class="chip" href="auto.html">Авто</a>
+          <a class="chip" href="appliances.html">Техника</a>
+          <a class="chip" href="computer.html">Компьютер</a>
+          <a class="chip" href="office.html">Офис</a>
+        </div>
+        <div class="section">
+          <span class="kicker">Частые дела</span>
+          <h2>Узнаёте задачу — открываете карточку</h2>
+          <div class="grid-4">
+            <a class="card" href="task-new.html?q=Починить смеситель"><strong class="label">Дом</strong><h3>Починить смеситель</h3><p>Вилка 990 — 1 400 ₽</p></a>
+            <a class="card" href="task-new.html?q=Генеральная уборка 2к"><strong class="label">Клининг</strong><h3>Генеральная 2к</h3><p>От 5 800 ₽</p></a>
+            <a class="card" href="task-new.html?q=Срочная доставка документов"><strong class="label">Курьер</strong><h3>Документы срочно</h3><p>От 350 ₽</p></a>
+            <a class="card" href="task-new.html?q=Завести машину, сел аккумулятор"><strong class="label">Авто</strong><h3>Аккумулятор</h3><p>От 1 800 ₽</p></a>
+          </div>
+        </div>
+        <div class="section">
+          <span class="kicker">Как это работает</span>
+          <h2>Запрос → мастер → точка<span class="dot">.</span></h2>
+          <div class="grid-3">
+            <article class="card"><span class="num">01</span><h3>Запрос</h3><p>Один экран: суть, адрес, время в 24 часа. Вилку считаем сразу.</p></article>
+            <article class="card"><span class="num">02</span><h3>Три мастера</h3><p>Не тридцать откликов. Рейтинг, слот и ставка — выбираете одного.</p></article>
+            <article class="card"><span class="num">03</span><h3>Точка</h3><p>Приняли работу — оплата уходит. «Выполнено в 16:18».</p></article>
+          </div>
+        </div>
+        <div class="section">
+          <span class="kicker">Пульс</span>
+          <h2>Закрыто сегодня</h2>
+          <div class="feed">
+            <div class="row"><b>Починить смеситель</b><span>Иван · 1 200 ₽ · <span class="ok">16:18</span></span></div>
+            <div class="row"><b>Уборка 2к</b><span>Марина · 4 800 ₽ · <span class="ok">15:47</span></span></div>
+            <div class="row"><b>Документы на Павелецкую</b><span>Сергей · 550 ₽ · <span class="ok">15:12</span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" data-view="services" hidden>
+      <div class="wrap">
+        <p class="crumbs"><a href="#home" data-open="home">Done</a> / Услуги</p>
+        <span class="kicker">Каталог</span>
+        <h1>Восемь направлений</h1>
+        <p class="lead">Сначала область, потом дело. Не 900 специальностей — набор задач, которые закрываются точкой.</p>
+        <div class="grid-2">
+          <a class="card" href="home.html"><strong class="label">Дом</strong><h3>Дом и ремонт</h3><p>Смеситель, засор, розетка, замок, сборка мебели.</p><div class="price">от 990 ₽</div></a>
+          <a class="card" href="cleaning.html"><strong class="label">Порядок</strong><h3>Клининг</h3><p>Поддерживающая, генеральная, после ремонта, окна.</p><div class="price">от 3 200 ₽</div></a>
+          <a class="card" href="delivery.html"><strong class="label">Путь</strong><h3>Курьер</h3><p>Документы, посылка, покупки. Отдельно от грузчиков.</p><div class="price">от 350 ₽</div></a>
+          <a class="card" href="moving.html"><strong class="label">Руки</strong><h3>Переезд</h3><p>Грузчики, подъём, вывоз вещей.</p><div class="price">от 1 500 ₽</div></a>
+          <a class="card" href="auto.html"><strong class="label">Авто</strong><h3>Автопомощь</h3><p>Аккумулятор, колесо, топливо, эвакуатор.</p><div class="price">от 1 800 ₽</div></a>
+          <a class="card" href="appliances.html"><strong class="label">Техника</strong><h3>Бытовая техника</h3><p>Стиралка, бойлер, ТВ на стену — не «ремонт квартиры».</p><div class="price">от 1 900 ₽</div></a>
+          <a class="card" href="computer.html"><strong class="label">IT</strong><h3>Компьютер</h3><p>Wi‑Fi, Windows, принтер, выезд к ПК.</p><div class="price">от 1 200 ₽</div></a>
+          <a class="card" href="office.html"><strong class="label">Офис</strong><h3>Офис и текст</h3><p>Текст, презентация, помощь на час, собрать стол.</p><div class="price">от 800 ₽</div></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" data-view="pro" hidden>
+      <div class="wrap">
+        <p class="crumbs"><a href="#home" data-open="home">Done</a> / Мастерам</p>
+        <span class="kicker">Done. Pro</span>
+        <h1>Партнёр, а не ресурс<span class="dot">.</span></h1>
+        <p class="lead">На YouDo и Profi мастер платит за отклик. Здесь заказ приходит вам. Комиссия — только с закрытой точки.</p>
+        <div class="grid-3">
+          <article class="card"><span class="num">0 ₽</span><h3>Нет платы за воздух</h3><p>Не покупаете контакт. Берёте заказ, если подходят слот и адрес.</p></article>
+          <article class="card"><span class="num">24ч</span><h3>Выплата после точки</h3><p>Холд снимается, когда заказчик принял работу. Время в чеке — 16:18, не «около пяти».</p></article>
+          <article class="card"><span class="num">ФНС</span><h3>Чек самозанятого</h3><p>Формируется сам. Вам не нужна отдельная бухгалтерия на каждый заказ.</p></article>
+        </div>
+        <div class="section">
+          <span class="kicker">Лента</span>
+          <h2>Рядом, 3 км</h2>
+          <div class="feed">
+            <div class="row"><b>Замена радиатора</b><span>800 м · 2 800 ₽ · к 18:00</span></div>
+            <div class="row"><b>Люстра и два бра</b><span>1,4 км · 1 900 ₽ · к 19:00</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" data-view="about" hidden>
+      <div class="wrap">
+        <p class="crumbs"><a href="#home" data-open="home">Done</a> / О сервисе</p>
+        <span class="kicker">Манифест</span>
+        <h1>YouDo обещает, что кто-то сделает. Done обещает, что уже сделано.</h1>
+        <p class="lead">Каталог глубже: восемь направлений и дела. Сделка короткая: три мастера, холд, точка.</p>
+        <table class="cmp">
+          <thead>
+            <tr><th></th><th>Биржа</th><th>Done.</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Каталог</td><td>16–900 разделов, витрина</td><td>8 направлений × понятные дела</td></tr>
+            <tr><td>Подбор</td><td>10–30 платных откликов</td><td>3 мастера, ставка сразу</td></tr>
+            <tr><td>Мастер</td><td>Платит за контакт</td><td>0 ₽ за воздух</td></tr>
+            <tr><td>Финал</td><td>«Оставьте отзыв»</td><td>Выполнено в 16:18. Точка.</td></tr>
+          </tbody>
+        </table>
+        <div class="grid-3" style="margin-top:40px">
+          <article class="card"><strong class="label">Гарантия</strong><h3>Точка в расчётах</h3><p>Деньги холдируются и уходят после приёмки.</p></article>
+          <article class="card"><strong class="label">Бизнес</strong><h3>Самозанятые</h3><p>Акты и чеки без отдельной бухгалтерии на каждый заказ.</p></article>
+          <article class="card"><strong class="label">Помощь</strong><h3>Человек, не лабиринт</h3><p>Чат по задаче. Без дерева кнопок.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" data-view="dashboard" hidden>
+      <div class="wrap">
+        <p class="crumbs"><a href="#home" data-open="home">Done</a> / Кабинет</p>
+        <span class="kicker">Заказчик</span>
+        <h1>Ваши задачи</h1>
+        <div class="chips" id="dash-tabs" role="tablist">
+          <button class="chip is-on" type="button" data-tab="active">В работе</button>
+          <button class="chip" type="button" data-tab="history">Архив</button>
+          <button class="chip" type="button" data-tab="pay">Карта и адрес</button>
+        </div>
+        <div class="tab-panel is-on" data-tab-panel="active">
+          <div class="grid-2">
+            <article class="card">
+              <strong class="label">В пути · 17:18</strong>
+              <h3>Починить смеситель</h3>
+              <p>Иван · 1 200 ₽ · Малая Бронная, 14</p>
+              <div class="actions"><a class="cta" href="task-track.html">Открыть</a></div>
+            </article>
+          </div>
+        </div>
+        <div class="tab-panel" data-tab-panel="history" hidden>
+          <h2>Архив</h2>
+          <div class="feed">
+            <div class="row"><b>Карниз и шторы</b><span>Олег · 1 800 ₽ · <span class="ok">вчера, 19:40</span></span></div>
+            <div class="row"><b>Ключи от офиса</b><span>Сергей · 450 ₽ · <span class="ok">25.08, 12:04</span></span></div>
+          </div>
+        </div>
+        <div class="tab-panel" data-tab-panel="pay" hidden>
+          <h2>Оплата и адрес</h2>
+          <div class="grid-2">
+            <article class="card"><strong class="label">Карта</strong><h3>· 4412</h3><p>Холд до точки, списание после приёмки.</p></article>
+            <article class="card"><strong class="label">Адрес</strong><h3>Патриаршие пруды</h3><p>Домофон 12. После 18:00 по умолчанию.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-inner">
+      <span>Done.</span>
+      <nav>
+        <a href="#services" data-open="services">Услуги</a>
+        <a href="#about" data-open="about">Почему не биржа</a>
+        <a href="#pro" data-open="pro">Мастерам</a>
+        <a href="../word.html">Фирстиль</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      function openView(id) {
+        id = (id || "home").replace(/^#/, "") || "home";
+        var views = document.querySelectorAll("[data-view]");
+        var found = false;
+        views.forEach(function (v) {
+          var on = v.getAttribute("data-view") === id;
+          if (on) found = true;
+          v.hidden = !on;
+          v.classList.toggle("is-on", on);
+        });
+        if (!found) return openView("home");
+        document.querySelectorAll(".nav[data-open]").forEach(function (a) {
+          a.classList.toggle("is-on", a.getAttribute("data-open") === id);
+        });
+        try {
+          if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
+        } catch (e) {}
+        window.scrollTo(0, 0);
+      }
+
+      if (!window.__doneNav) {
+        window.__doneNav = true;
+        document.body.addEventListener("click", function (ev) {
+          var a = ev.target.closest("[data-open]");
+          if (!a) return;
+          ev.preventDefault();
+          openView(a.getAttribute("data-open"));
+        });
+        window.addEventListener("hashchange", function () {
+          openView((location.hash || "#home").replace("#", ""));
+        });
+        openView((location.hash || "#home").replace("#", "") || "home");
+      }
+
+      var dash = document.getElementById("dash-tabs");
+      if (dash && !dash.__doneTabs) {
+        dash.__doneTabs = true;
+        dash.addEventListener("click", function (ev) {
+          var btn = ev.target.closest("[data-tab]");
+          if (!btn) return;
+          ev.preventDefault();
+          var id = btn.getAttribute("data-tab");
+          dash.querySelectorAll("[data-tab]").forEach(function (b) {
+            b.classList.toggle("is-on", b.getAttribute("data-tab") === id);
+          });
+          document.querySelectorAll("[data-tab-panel]").forEach(function (p) {
+            var on = p.getAttribute("data-tab-panel") === id;
+            p.classList.toggle("is-on", on);
+            p.hidden = !on;
+          });
+        });
+      }
+
+      var ask = document.getElementById("ask");
+      if (ask) {
+        ask.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var v = document.getElementById("q").value.trim() || "Починить смеситель";
+          if (window.Done && Done.save) Done.save({ title: v });
+          location.href = "task-new.html?q=" + encodeURIComponent(v);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

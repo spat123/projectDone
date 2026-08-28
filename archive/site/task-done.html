@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Закрыта — Done.</title>
+  <link rel="icon" href="../logos/icon-a.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="index.html#home"><img src="../logos/Лого 2.svg" alt="Done." /></a>
+      <a class="nav" href="index.html#home">Главная</a>
+      <a class="nav" href="index.html#services">Услуги</a>
+      <a class="nav" href="index.html#pro">Мастерам</a>
+      <a class="nav" href="index.html#about">О Done</a>
+      <a class="nav" href="index.html#dashboard">Кабинет</a>
+      <a class="cta" href="task-new.html">Создать задачу</a>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html#home">Done</a> / Задача / Закрыта</p>
+      <div class="steps">
+        <span class="step done">Создана</span>
+        <span class="step done">Мастер</span>
+        <span class="step done">В работе</span>
+        <span class="step on">Закрыта</span>
+      </div>
+      <h1>Закрыта<span class="dot">.</span></h1>
+      <p class="lead">Выполнено в 16:18. Оплата переведена. Точка.</p>
+      <div class="grid-2">
+        <div class="card receipt">
+          <span class="stamp">DONE.</span>
+          <strong class="label">Чек</strong>
+          <h3 id="who">Иван · смеситель</h3>
+          <p id="sum">1 200 ₽ · оплачено в 16:18</p>
+        </div>
+        <div class="card">
+          <strong class="label">Оценка</strong>
+          <h3>Как прошло?</h3>
+          <p>Одна цифра, без анкеты.</p>
+          <div class="chips">
+            <span class="chip">5</span>
+            <span class="chip">4</span>
+            <span class="chip">3</span>
+          </div>
+          <div class="actions">
+            <a class="cta" href="index.html#dashboard">В кабинет</a>
+            <a class="cta ghost" href="task-new.html">Ещё задача</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="foot"><div class="foot-inner"><span>Done.</span></div></footer>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var d = Done.load();
+      document.getElementById("who").textContent = (d.master || "Иван") + " · " + (d.title || "задача");
+      document.getElementById("sum").textContent = (d.price || "1 200 ₽") + " · оплачено в 16:18";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Done. — сервис</title>
+  <link rel="canonical" href="site/index.html" />
+  <script>
+    (function () {
+      var map = {
+        home: "site/index.html#home",
+        services: "site/index.html#services",
+        pro: "site/index.html#pro",
+        dashboard: "site/index.html#dashboard",
+        "why-done": "site/index.html#about",
+        about: "site/index.html#about",
+        "task-new": "site/task-new.html",
+        "task-demo": "site/task-new.html",
+        task: "site/task-match.html",
+        "task-track": "site/task-track.html",
+        "task-done": "site/task-done.html",
+        guarantee: "site/index.html#about",
+        help: "site/index.html#about",
+        legal: "site/index.html#about",
+        business: "site/index.html#about"
+      };
+      var key = (location.hash || "#home").replace(/^#/, "").split("/")[0];
+      location.replace(map[key] || "site/index.html");
+    })();
+  </script>
+</head>
+<body>
+  <p><a href="site/index.html">Открыть сервис Done</a></p>
+</body>
+</html>

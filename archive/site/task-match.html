@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Три мастера — Done.</title>
+  <link rel="icon" href="../logos/icon-a.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="index.html#home"><img src="../logos/Лого 2.svg" alt="Done." /></a>
+      <a class="nav" href="index.html#home">Главная</a>
+      <a class="nav" href="index.html#services">Услуги</a>
+      <a class="nav" href="index.html#pro">Мастерам</a>
+      <a class="nav" href="index.html#about">О Done</a>
+      <a class="nav" href="index.html#dashboard">Кабинет</a>
+      <a class="cta" href="task-new.html">Создать задачу</a>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html#home">Done</a> / <a href="task-new.html">Задача</a> / Выбор</p>
+      <div class="steps">
+        <span class="step done">Создана</span>
+        <span class="step on">Мастер</span>
+        <span class="step">В работе</span>
+        <span class="step">Закрыта</span>
+      </div>
+      <h1>3 мастера</h1>
+      <p class="lead" id="lead">Починить смеситель · сегодня к 18:00</p>
+      <div class="grid-3" id="masters">
+        <button class="card master pick" type="button" data-name="Иван" data-price="1 200 ₽">
+          <span class="meta">4,9 · 128 задач · паспорт</span>
+          <h3>Иван</h3>
+          <p>Сантехник, рядом. На месте в 17:20.</p>
+          <div class="price">1 200 ₽</div>
+        </button>
+        <button class="card master" type="button" data-name="Марина" data-price="1 400 ₽">
+          <span class="meta">5,0 · 64 задачи</span>
+          <h3>Марина</h3>
+          <p>С запчастями. Старт в 17:40.</p>
+          <div class="price">1 400 ₽</div>
+        </button>
+        <button class="card master" type="button" data-name="Сергей" data-price="990 ₽">
+          <span class="meta">4,8 · 211 задач</span>
+          <h3>Сергей</h3>
+          <p>Свободен. К 16:50.</p>
+          <div class="price">990 ₽</div>
+        </button>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <strong class="label">Чат после выбора</strong>
+        <h3>Тет-а-тет, не общая лента</h3>
+        <div class="chat">
+          <div class="bubble them">Здравствуйте. Смеситель на кухне? Могу быть в 17:20.</div>
+          <div class="bubble me">Да, кухня. Домофон 12.</div>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="cta" id="go" href="task-track.html">Выбрать Ивана · 1 200 ₽</a>
+        <a class="cta ghost" href="task-new.html">Изменить задачу</a>
+      </div>
+    </div>
+  </main>
+  <footer class="foot"><div class="foot-inner"><span>Done.</span></div></footer>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var d = Done.load();
+      document.getElementById("lead").textContent = (d.title || "Задача") + " · " + (d.when || "сегодня, 18:00");
+      document.getElementById("masters").addEventListener("click", function (ev) {
+        var card = ev.target.closest(".master");
+        if (!card) return;
+        document.querySelectorAll(".master").forEach(function (m) { m.classList.remove("pick"); });
+        card.classList.add("pick");
+        Done.save({ master: card.getAttribute("data-name"), price: card.getAttribute("data-price") });
+        document.getElementById("go").textContent = "Выбрать " + card.getAttribute("data-name") + " · " + card.getAttribute("data-price");
+      });
+    });
+  </script>
+</body>
+</html>

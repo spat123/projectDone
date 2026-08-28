@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Новая задача — Done.</title>
+  <link rel="icon" href="../logos/icon-a.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="index.html#home"><img src="../logos/Лого 2.svg" alt="Done." /></a>
+      <a class="nav" href="index.html#home">Главная</a>
+      <a class="nav" href="index.html#services">Услуги</a>
+      <a class="nav" href="index.html#pro">Мастерам</a>
+      <a class="nav" href="index.html#about">О Done</a>
+      <a class="nav" href="index.html#dashboard">Кабинет</a>
+      <a class="cta" href="task-new.html">Создать задачу</a>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html#home">Done</a> / Новая задача</p>
+      <div class="steps">
+        <span class="step on">Создана</span>
+        <span class="step">Мастер</span>
+        <span class="step">В работе</span>
+        <span class="step">Закрыта</span>
+      </div>
+      <h1>Новая задача</h1>
+      <p class="lead">Один экран. Категорию можно не выбирать — если пришли из каталога, текст уже подставлен.</p>
+      <form class="form" id="form">
+        <label>Что нужно сделать?
+          <textarea class="field" id="title" required></textarea>
+        </label>
+        <div class="pair">
+          <label>Когда (24ч)
+            <input class="field" id="when" type="text" />
+          </label>
+          <label>Адрес
+            <input class="field" id="address" type="text" />
+          </label>
+        </div>
+        <div class="card">
+          <strong class="label">Вилка</strong>
+          <h3>990 — 1 400 ₽</h3>
+          <p>По похожим закрытым задачам рядом. Итог — когда выберете мастера.</p>
+        </div>
+        <div class="actions">
+          <button class="cta" type="submit">Найти мастеров</button>
+          <a class="cta ghost" href="index.html#home">Отмена</a>
+        </div>
+      </form>
+    </div>
+  </main>
+  <footer class="foot"><div class="foot-inner"><span>Done.</span><nav><a href="index.html#services">Каталог</a></nav></div></footer>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var d = Done.save({});
+      document.getElementById("title").value = d.title;
+      document.getElementById("when").value = d.when;
+      document.getElementById("address").value = d.address;
+      document.getElementById("form").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        Done.save({
+          title: document.getElementById("title").value.trim(),
+          when: document.getElementById("when").value.trim(),
+          address: document.getElementById("address").value.trim()
+        });
+        location.href = "task-match.html";
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>В работе — Done.</title>
+  <link rel="icon" href="../logos/icon-a.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="index.html#home"><img src="../logos/Лого 2.svg" alt="Done." /></a>
+      <a class="nav" href="index.html#home">Главная</a>
+      <a class="nav" href="index.html#services">Услуги</a>
+      <a class="nav" href="index.html#pro">Мастерам</a>
+      <a class="nav" href="index.html#about">О Done</a>
+      <a class="nav" href="index.html#dashboard">Кабинет</a>
+      <a class="cta" href="task-new.html">Создать задачу</a>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html#home">Done</a> / Задача / В работе</p>
+      <div class="steps">
+        <span class="step done">Создана</span>
+        <span class="step done">Мастер</span>
+        <span class="step on">В работе</span>
+        <span class="step">Закрыта</span>
+      </div>
+      <h1 id="h">Иван в пути</h1>
+      <p class="lead" id="lead">Оплата холдируется до приёмки.</p>
+      <div class="grid-2">
+        <div class="card">
+          <strong class="label">Статус</strong>
+          <h3>На месте к 17:20</h3>
+          <ul class="track">
+            <li><time>16:32</time><span>Задача создана</span></li>
+            <li><time>16:34</time><span>Холд заморожен</span></li>
+            <li><time>16:41</time><span>Мастер выехал</span></li>
+            <li><time>17:18</time><span>Мастер на месте</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong class="label">Чат</strong>
+          <div class="chat">
+            <div class="bubble them">Работа завершена, смеситель сухой.</div>
+            <div class="bubble me">Принимаю.</div>
+          </div>
+          <div class="actions">
+            <a class="cta" href="task-done.html">Принять работу</a>
+            <a class="cta ghost" href="index.html#about">Гарантия</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="foot"><div class="foot-inner"><span>Done.</span></div></footer>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var d = Done.load();
+      var name = d.master || "Иван";
+      document.getElementById("h").textContent = name + " в пути";
+      document.getElementById("lead").textContent = (d.title || "Задача") + ". " + (d.price || "1 200 ₽") + " ждут точки.";
+    });
+  </script>
+</body>
+</html>

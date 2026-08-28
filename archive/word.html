@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Done.</title>
+  <link rel="icon" href="logos/icon-a.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: #141311; scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+    html, body { min-height: 100%; background: #141311; }
+    body {
+      font-family: Onest, system-ui, sans-serif;
+      color: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .screen {
+      position: relative;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: #141311;
+    }
+
+    .screen nav {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      z-index: 4;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 18px 28px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .screen nav .brand {
+      margin-right: auto;
+      display: flex;
+      align-items: center;
+      line-height: 0;
+    }
+    .screen nav .brand img {
+      display: block;
+      height: 18px;
+      width: auto;
+    }
+    .screen nav a {
+      color: rgba(255,255,255,.55);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+    .screen nav a:hover { color: #fff; background: rgba(255,255,255,.08); }
+
+    .playfield {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .video-bed {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      background: #141311;
+    }
+    .video-bed video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 124%;
+      height: 124%;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+      opacity: 0;
+      filter: blur(38px) saturate(1.12) brightness(0.92);
+      -webkit-filter: blur(38px) saturate(1.12) brightness(0.92);
+    }
+    .video-dim {
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 19, 17, 0.38);
+    }
+
+    .stage {
+      position: relative;
+      width: min(86vw, calc((100dvh - 120px) * 1555 / 777));
+      aspect-ratio: 1555 / 777;
+    }
+
+    .lockup {
+      position: absolute;
+      inset: 0;
+    }
+
+    .piece {
+      position: absolute;
+      overflow: visible;
+    }
+    .piece svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .g-d {
+      left: 0;
+      top: 0;
+      width: calc(754 / 1555 * 100%);
+      height: calc(776 / 777 * 100%);
+      transform-origin: 50% 50%;
+      container-type: size;
+      z-index: 1;
+    }
+    .g-p {
+      left: calc(777.358 / 1555 * 100%);
+      top: 0;
+      width: calc(776.762 / 1555 * 100%);
+      height: calc(776.768 / 777 * 100%);
+      transform-origin: 50% 50%;
+      z-index: 2;
+    }
+
+    .p-fill { opacity: 1; }
+
+    .reg-slot {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: calc(89 / 777 * 100%);
+      height: calc(93 / 777 * 100%);
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .reg-mark {
+      display: block;
+      width: 100%;
+      height: 100%;
+      transform: translateY(110%);
+    }
+
+    .slide {
+      pointer-events: none;
+    }
+
+    .slogan {
+      position: absolute;
+      left: 31%;
+      top: 31%;
+      width: 50%;
+      margin: 0;
+      font-size: 9.6cqh;
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -.045em;
+      pointer-events: none;
+    }
+    .slogan .line {
+      display: block;
+      overflow: hidden;
+    }
+    .slogan .ch {
+      display: inline-block;
+      transform: translateY(120%);
+      vertical-align: bottom;
+    }
+    .slogan .ch.sp { transform: none; }
+
+    .word {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(42vw, 460px);
+      aspect-ratio: 1360 / 390;
+      transform: translate(-50%, -50%);
+      overflow: hidden;
+    }
+
+    .meas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .glyph {
+      position: absolute;
+      inset: 0;
+      transform: translateY(110%);
+      opacity: 1 !important;
+      transition: opacity 0.28s ease-out;
+    }
+    .glyph.gone { opacity: 0 !important; }
+    .glyph svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .hint {
+      position: absolute;
+      left: 0; right: 0;
+      bottom: 28px;
+      z-index: 4;
+      text-align: center;
+      font-size: 13px;
+      color: rgba(255,255,255,.38);
+      pointer-events: none;
+    }
+    .hint button {
+      appearance: none;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+    .hint button:hover { color: #fff; }
+
+    .screen.on-light nav a { color: rgba(20, 19, 17, .55); }
+    .screen.on-light nav a:hover { color: #141311; background: rgba(20, 19, 17, .08); }
+    .screen.on-light nav .brand img { filter: brightness(0); }
+    .screen.on-light .hint { color: rgba(20, 19, 17, .42); }
+    .screen.on-light .hint button:hover { color: #141311; }
+
+    .about {
+      position: relative;
+      z-index: 2;
+      background: #F3EEE4;
+      color: #141311;
+      padding: 0;
+      scroll-margin-top: 0;
+    }
+    .about-shot,
+    .style-shot,
+    .use-shot {
+      position: relative;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2752 / 1536;
+      overflow: hidden;
+      background: #C9C0B3;
+    }
+    .about-shot img,
+    .style-shot img,
+    .use-shot img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .about-shot-label {
+      position: absolute;
+      top: 28px;
+      left: 40px;
+      z-index: 1;
+      font-size: 13px;
+      font-weight: 600;
+      color: #141311;
+      pointer-events: none;
+    }
+    .use-shot .about-shot-label {
+      color: #F3EEE4;
+    }
+    .style-shot .style-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1;
+    }
+    .style-shot .style-bar span { color: #141311; }
+
+    .use { background: #F3EEE4; color: #141311; }
+    .use-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+      padding: 48px 40px 72px;
+    }
+    .use-panel {
+      position: relative;
+      min-height: 0;
+      background: #fff;
+      border: 1px solid rgba(20, 19, 17, .06);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .use-panel-format {
+      display: flex;
+      flex-direction: column;
+      background: #C9C0B3;
+      border: 0;
+    }
+    .use-slider {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: #C9C0B3;
+      overflow: hidden;
+    }
+    .use-slider img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0;
+      z-index: 0;
+      transition: opacity .7s ease;
+    }
+    .use-slider img.is-on {
+      opacity: 1;
+      z-index: 1;
+    }
+    .use-stories {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 3;
+      display: flex;
+      gap: 4px;
+      pointer-events: none;
+    }
+    .use-stories span {
+      flex: 1;
+      height: 3px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(243, 238, 228, .38);
+    }
+    .use-stories i {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: #F3EEE4;
+      border-radius: inherit;
+    }
+    .use-stories span.is-done i { width: 100%; }
+    .use-stories span.is-on i {
+      width: 100%;
+      animation: storyFill var(--story-ms, 3.8s) linear forwards;
+    }
+    .use-panel.is-paused .use-stories span.is-on i {
+      animation-play-state: paused;
+    }
+    @keyframes storyFill {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    .use-formats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 16px 18px 0;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .use-formats button {
+      border: 0;
+      background: none;
+      font: inherit;
+      color: rgba(20, 19, 17, .42);
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .use-formats button.is-on {
+      color: #141311;
+      background: #F3EEE4;
+    }
+    .use-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      padding: 24px 22px 28px;
+      overflow: visible;
+    }
+    .use-frame-wrap {
+      position: relative;
+      padding: 0;
+    }
+    .use-frame-wrap::after {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border: 1.5px solid rgba(255, 255, 255, .92);
+      border-radius: 34px;
+      pointer-events: none;
+    }
+    .use-frame {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      background: #fff;
+      border-radius: 28px;
+    }
+    .use-frame .use-slider {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      background: #fff;
+    }
+    .use-frame .use-slider img {
+      object-fit: cover;
+      object-position: center top;
+      background: #fff;
+    }
+    .use-stage[data-format="h"] .use-frame-wrap {
+      width: 88%;
+      height: auto;
+      max-height: 70%;
+      aspect-ratio: 1920 / 963;
+    }
+    .use-stage[data-format="v"] .use-frame-wrap {
+      height: 58%;
+      width: auto;
+      max-width: 48%;
+      aspect-ratio: 1080 / 1920;
+    }
+    .use-stage[data-format="sq"] .use-frame-wrap {
+      width: min(52%, 340px);
+      height: auto;
+      max-width: none;
+      aspect-ratio: 1 / 1;
+    }
+    .use-stage[data-format="sq"] .use-frame,
+    .use-stage[data-format="sq"] .use-frame .use-slider {
+      height: auto;
+      aspect-ratio: 1 / 1;
+    }
+    .use-stage[data-format="sq"] .use-frame .use-slider img {
+      object-fit: contain;
+      object-position: center;
+    }
+    .about-body {
+      padding: 32px 40px 72px;
+    }
+    .about-intro,
+    .use-intro { max-width: 40em; }
+    .use-intro { padding: 40px 40px 0; }
+    .about h2,
+    .use h2 {
+      font-size: clamp(28px, 4.4vw, 48px);
+      font-weight: 700;
+      letter-spacing: -.035em;
+      line-height: 1.08;
+    }
+    .about .lead,
+    .use .lead {
+      margin-top: 22px;
+      font-size: 18px;
+      line-height: 1.5;
+      color: rgba(20, 19, 17, .72);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .about-card {
+      background: #fff;
+      border: 1px solid rgba(20, 19, 17, .06);
+      border-radius: 20px;
+      padding: 28px;
+    }
+    .about-card strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(20, 19, 17, .42);
+      margin-bottom: 10px;
+    }
+    .about-card h3 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.03em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .about-card p {
+      font-size: 16px;
+      line-height: 1.5;
+      color: rgba(20, 19, 17, .72);
+    }
+
+    .use-reel {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1920 / 1080;
+      overflow: hidden;
+      background: #C9C0B3;
+    }
+    .use-reel img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0;
+      z-index: 0;
+      transition: none;
+    }
+    .use-reel img.is-on {
+      opacity: 1;
+      z-index: 1;
+    }
+    .use-rules {
+      padding: 0 40px 96px;
+    }
+    .rules-table {
+      display: flex;
+      flex-direction: column;
+    }
+    .rule-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 48px;
+      row-gap: 16px;
+      padding: 36px 0;
+      border-top: 1px solid rgba(20, 19, 17, .12);
+      align-items: start;
+    }
+    .rule-row:last-child {
+      border-bottom: 1px solid rgba(20, 19, 17, .12);
+    }
+    .rule-left {
+      display: flex;
+      gap: 40px;
+      align-items: baseline;
+    }
+    .rule-num,
+    .rule-title {
+      font-size: clamp(28px, 3.4vw, 40px);
+      font-weight: 700;
+      letter-spacing: -.035em;
+      line-height: 1.08;
+      color: #141311;
+      margin: 0;
+    }
+    .rule-num {
+      flex: none;
+      font-variant-numeric: tabular-nums;
+    }
+    .rule-right p {
+      font-size: 17px;
+      line-height: 1.6;
+      color: rgba(20, 19, 17, .76);
+      margin: 0;
+    }
+
+    .site-foot {
+      background: #F3EEE4;
+      color: rgba(20, 19, 17, .4);
+      padding: 28px 0 40px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .style {
+      background: #F3EEE4;
+      color: #141311;
+      overflow: hidden;
+      scroll-margin-top: 0;
+    }
+    .style-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 28px 40px 0;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .style-bar span { color: rgba(20, 19, 17, .45); }
+    .style-bar nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    .style-bar a {
+      color: #141311;
+      text-decoration: none;
+    }
+    .style-bar a:not(:last-child)::after {
+      content: " / ";
+      color: rgba(20, 19, 17, .35);
+    }
+
+    .style-type {
+      padding: 72px 40px 96px;
+    }
+    .style-type-head {
+      text-align: left;
+    }
+    .style-type .display {
+      font-size: clamp(36px, 6.4vw, 84px);
+      font-weight: 700;
+      letter-spacing: -.045em;
+      line-height: 1.02;
+      text-align: left;
+    }
+    .style-type .face {
+      display: block;
+      margin-bottom: 16px;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: .04em;
+      color: rgba(20, 19, 17, .5);
+      text-align: left;
+    }
+    .style-type .copy {
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.55;
+      color: rgba(20, 19, 17, .72);
+      text-align: left;
+    }
+
+    @media (max-width: 1199px) {
+      .style-type {
+        text-align: center;
+      }
+      .style-type-head,
+      .style-type .face,
+      .style-type .display,
+      .style-type .copy {
+        text-align: center;
+      }
+      .style-type .copy {
+        margin: 48px auto 0;
+        max-width: 38em;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .about-body,
+      .style-type,
+      .use-intro {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 48px;
+        align-items: start;
+        text-align: left;
+      }
+      .about-intro { max-width: none; }
+      .about-grid { margin-top: 0; }
+      .use-intro {
+        max-width: none;
+        padding: 56px 40px 0;
+      }
+      .use-intro .lead {
+        margin-top: 0;
+      }
+      .style-type-head {
+        grid-column: 1;
+        width: 100%;
+        min-width: 0;
+        text-align: left;
+      }
+      .style-type .display {
+        font-size: clamp(52px, 5.6vw, 96px);
+        width: 100%;
+        margin: 0;
+      }
+      .style-type .copy {
+        grid-column: 2;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        max-width: none;
+        text-align: left;
+      }
+    }
+
+    .style-board {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: minmax(220px, 28vh);
+    }
+    .cell {
+      position: relative;
+      min-height: 200px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .cell .lab {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .cell .codes {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cell .hex,
+    .cell .val {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+    .cell-logo {
+      grid-column: 1 / 4;
+      background: #fff;
+      align-items: center;
+      justify-content: center;
+    }
+    .cell-logo img.word {
+      width: min(82%, 240px);
+      filter: brightness(0);
+    }
+    .cell-sage {
+      grid-column: 4 / 9;
+      background: #698368;
+      color: #F3EEE4;
+    }
+    .cell-shot {
+      grid-column: 9 / 13;
+      padding: 0;
+    }
+    .cell-shot img.bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cell-shot .dim {
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 19, 17, .58);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .cell-shot .mark {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 14%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      filter: brightness(0) invert(1);
+    }
+    .cell-ink { grid-column: 1 / 4; background: #141311; color: #F3EEE4; }
+    .cell-clay { grid-column: 4 / 7; background: #C27856; color: #F3EEE4; }
+    .cell-stone { grid-column: 7 / 10; background: #C9C0B3; color: #141311; }
+    .cell-paper {
+      grid-column: 10 / 13;
+      background: #F3EEE4;
+      color: #141311;
+      box-shadow: inset 0 0 0 1px rgba(20, 19, 17, .08);
+    }
+
+    .style-store {
+      padding: 56px 40px 96px;
+    }
+    .style-store .kicker {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(20, 19, 17, .45);
+      margin-bottom: 8px;
+    }
+    .style-store > h3 {
+      font-size: clamp(28px, 4vw, 42px);
+      letter-spacing: -.03em;
+      margin-bottom: 10px;
+    }
+    .style-store > .lead {
+      margin-bottom: 32px;
+      max-width: 38em;
+      font-size: 18px;
+      line-height: 1.5;
+      color: rgba(20, 19, 17, .72);
+    }
+    .app-showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .store,
+    .icon-panel {
+      background: #fff;
+      border-radius: 20px;
+      padding: 22px;
+      border: 1px solid rgba(20, 19, 17, .06);
+    }
+    .icon-panel {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+    .store-head { display: flex; gap: 14px; align-items: center; }
+    .store-head h4 { font-size: 20px; letter-spacing: -.03em; }
+    .store-head p { font-size: 13px; opacity: .6; }
+    .stars { font-size: 13px; margin-top: 4px; }
+    .shots { display: flex; gap: 10px; margin-top: 18px; overflow: auto; padding-bottom: 4px; }
+    .phone {
+      width: 168px; height: 298px; border-radius: 22px; flex: none;
+      padding: 10px 12px 16px; position: relative; overflow: hidden;
+      border: 3px solid rgba(20, 19, 17, .16);
+    }
+    .status {
+      display: flex; justify-content: space-between; font-size: 9px; font-weight: 700;
+      margin-bottom: 14px; opacity: .7;
+    }
+    .phone h5 { font-size: 22px; letter-spacing: -.04em; line-height: .95; font-weight: 800; }
+    .phone .sub { font-size: 11px; margin: 10px 0 14px; opacity: .7; }
+    .chip, .task, .btn {
+      border-radius: 999px; font-size: 10px; font-weight: 700;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+    .chip { padding: 4px 8px; }
+    .task {
+      display: block; width: 100%; text-align: left; padding: 8px 10px;
+      margin-bottom: 6px; border-radius: 10px; font-size: 10px;
+    }
+    .btn {
+      display: block; text-align: center; padding: 9px;
+      position: absolute; left: 12px; right: 12px; bottom: 14px;
+      width: calc(100% - 24px);
+      background: #698368;
+      color: #fff;
+    }
+    .icon-panel h3 { font-size: 22px; letter-spacing: -.03em; }
+    .icon-foot {
+      margin-top: auto;
+    }
+    .icon-row { margin-top: 0; }
+    .icon-set-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      opacity: .42;
+      margin-bottom: 12px;
+    }
+    .icon-scale { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+    .icon-meta {
+      display: block;
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: rgba(20, 19, 17, .62);
+    }
+    .icon-context {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(20, 19, 17, .1);
+    }
+    .icon-context h4 { font-size: 18px; letter-spacing: -.02em; margin-bottom: 8px; }
+    .icon-context .note {
+      font-size: 14px;
+      line-height: 1.45;
+      color: rgba(20, 19, 17, .62);
+    }
+    .app-icon {
+      display: grid;
+      place-items: center;
+      flex: none;
+      background: #fff;
+      border: 1px solid rgba(20, 19, 17, .08);
+      overflow: hidden;
+    }
+    .app-icon img {
+      width: 78%;
+      height: 78%;
+      object-fit: contain;
+    }
+    .app-icon.lg { width: 112px; height: 112px; border-radius: 28px; }
+    .app-icon.md { width: 56px; height: 56px; border-radius: 14px; }
+    .app-icon.sm { width: 32px; height: 32px; border-radius: 8px; }
+
+    @media (max-width: 720px) {
+      .about-body { padding: 24px 20px 56px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-shot-label { top: 20px; left: 20px; }
+      .use-intro { padding: 28px 20px 0; }
+      .use-intro .lead { margin-top: 14px; }
+      .use-body {
+        grid-template-columns: 1fr;
+        padding: 32px 20px 56px;
+      }
+      .use-rules { padding: 0 20px 64px; }
+      .rule-row {
+        grid-template-columns: 1fr;
+        padding: 24px 0;
+        column-gap: 0;
+      }
+      .rule-left { gap: 20px; }
+      .rule-right p { font-size: 15px; }
+      .use-stage {
+        min-height: 0;
+        padding: 18px 16px 22px;
+      }
+      .use-stage[data-format="h"] .use-frame-wrap,
+      .use-stage[data-format="v"] .use-frame-wrap,
+      .use-stage[data-format="sq"] .use-frame-wrap {
+        height: auto;
+        width: 100%;
+      }
+      .use-stage[data-format="v"] .use-frame-wrap { width: 46%; }
+      .use-stage[data-format="sq"] .use-frame-wrap { width: min(72%, 320px); }
+      .style-shot .style-bar { padding: 20px 20px 0; }
+      .style-bar { padding: 24px 20px 0; }
+      .style-type { padding: 40px 20px 64px; }
+      .style-store { padding: 40px 20px 72px; }
+      .app-showcase-grid { grid-template-columns: 1fr; }
+      .style-board { grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(160px, auto); }
+      .cell-logo, .cell-clay, .cell-shot,
+      .cell-ink, .cell-sage, .cell-stone, .cell-paper { grid-column: auto; }
+      .cell-logo, .cell-sage, .cell-shot { grid-column: 1 / -1; min-height: 180px; }
+    }
+  </style>
+</head>
+<body>
+  <section class="screen">
+    <div class="video-bed" id="video-bed" aria-hidden="true">
+      <video id="video-a" muted playsinline webkit-playsinline autoplay preload="auto"></video>
+      <video id="video-b" muted playsinline webkit-playsinline autoplay preload="auto"></video>
+      <div class="video-dim"></div>
+    </div>
+    <nav>
+      <div class="brand">
+        <img src="logos/Лого 2.svg" alt="Done." />
+      </div>
+      <a href="#about">О проекте</a>
+      <a href="#style">Стиль</a>
+      <a href="#use">Примеры</a>
+    </nav>
+
+    <div class="playfield" id="playfield">
+      <div class="stage" id="stage">
+        <div class="lockup">
+          <div class="piece g-d" id="g-d">
+            <svg viewBox="0 0 754 776" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill="#fff" fill-rule="evenodd" clip-rule="evenodd" d="M181.61 2.67172C271.178 0.886431 349.713 -6.03299 439.184 13.2733C542.328 35.5302 636.311 90.1418 695.414 183.567C747.396 265.737 764.953 372.748 745.856 468.953C725.459 571.71 675.179 651.626 591.472 709.011C457.343 797.644 313.005 772.743 163.937 772.091C129.85 771.921 95.7632 771.972 61.6768 772.243C47.0956 772.491 14.431 774.385 1.21875 773.172L0 770.693C3.24767 764.865 11.1166 761.694 16.9609 757.07C60.144 722.914 83.2142 663.507 89.7734 608.445C99.5343 531.698 93.6611 453.462 95.3154 376.212C95.1564 354.776 95.5554 332.847 95.3369 311.458C94.3173 211.265 106.618 87.7674 21.0557 18.8485C15.8147 14.6267 3.86125 9.08962 0.356445 4.17465L1.56055 0.132655C61.532 3.11592 121.584 3.96317 181.61 2.67172ZM379.099 20.5506C353.077 14.0949 312.083 8.50078 285.233 10.9715C254.059 13.9081 227.656 21.9888 207.449 48.5858C164.859 104.646 168.363 183.558 168.4 250.461L168.522 379.33L168.43 504.255C168.407 535.91 167.618 565.841 170.725 597.42C182.413 716.213 255.569 776.654 369.097 763.047C404.582 758.878 438.856 747.04 469.753 728.28C537.288 684.762 574.065 625.857 598.7 546.561C660.033 349.144 594.592 74.0221 379.099 20.5506Z"/>
+            </svg>
+            <p class="slogan" aria-label="Need the car repaired?">
+              <span class="line" aria-hidden="true"><span class="ch">N</span><span class="ch">e</span><span class="ch">e</span><span class="ch">d</span></span>
+              <span class="line" aria-hidden="true"><span class="ch">t</span><span class="ch">h</span><span class="ch">e</span><span class="ch sp">&nbsp;</span><span class="ch">c</span><span class="ch">a</span><span class="ch">r</span></span>
+              <span class="line" aria-hidden="true"><span class="ch">r</span><span class="ch">e</span><span class="ch">p</span><span class="ch">a</span><span class="ch">i</span><span class="ch">r</span><span class="ch">e</span><span class="ch">d</span><span class="ch">?</span></span>
+            </p>
+          </div>
+
+          <div class="piece g-p" id="g-p">
+            <svg viewBox="0 0 777 777" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <clipPath id="period-mask">
+                  <path d="M388.383 0C444.259 0 472.198 0.000596046 495.615 3.39466C639.497 24.2484 752.518 137.269 773.372 281.151C776.766 304.569 776.766 332.508 776.766 388.385C776.766 444.262 776.766 472.2 773.372 495.618C752.518 639.5 639.497 752.521 495.615 773.374C472.198 776.768 444.259 776.768 388.383 776.768C332.507 776.768 304.568 776.768 281.15 773.374C137.268 752.521 24.2474 639.5 3.3938 495.618C-0.000262737 472.2 -4.45664e-10 444.262 0 388.385C0 332.508 -0.000209093 304.569 3.3938 281.151C24.2474 137.269 137.268 24.2484 281.15 3.39466C304.568 0.00059557 332.507 1.19938e-10 388.383 0Z"/>
+                </clipPath>
+              </defs>
+              <path class="p-ring" fill="#fff" d="M388.383 0C444.259 0 472.198 0.000596046 495.615 3.39466C639.497 24.2484 752.518 137.269 773.372 281.151C776.766 304.569 776.766 332.508 776.766 388.385C776.766 444.262 776.766 472.2 773.372 495.618C752.518 639.5 639.497 752.521 495.615 773.374C472.198 776.768 444.259 776.768 388.383 776.768C332.507 776.768 304.568 776.768 281.15 773.374C137.268 752.521 24.2474 639.5 3.3938 495.618C-0.000262737 472.2 -4.45664e-10 444.262 0 388.385C0 332.508 -0.000209093 304.569 3.3938 281.151C24.2474 137.269 137.268 24.2484 281.15 3.39466C304.568 0.00059557 332.507 1.19938e-10 388.383 0ZM388.379 248.955C311.38 248.955 248.96 311.375 248.96 388.374C248.96 465.373 311.38 527.794 388.379 527.794C465.379 527.794 527.799 465.373 527.799 388.374C527.799 311.375 465.378 248.955 388.379 248.955Z"/>
+              <path class="p-fill" fill="#fff" d="M388.383 0C444.259 0 472.198 0.000596046 495.615 3.39466C639.497 24.2484 752.518 137.269 773.372 281.151C776.766 304.569 776.766 332.508 776.766 388.385C776.766 444.262 776.766 472.2 773.372 495.618C752.518 639.5 639.497 752.521 495.615 773.374C472.198 776.768 444.259 776.768 388.383 776.768C332.507 776.768 304.568 776.768 281.15 773.374C137.268 752.521 24.2474 639.5 3.3938 495.618C-0.000262737 472.2 -4.45664e-10 444.262 0 388.385C0 332.508 -0.000209093 304.569 3.3938 281.151C24.2474 137.269 137.268 24.2484 281.15 3.39466C304.568 0.00059557 332.507 1.19938e-10 388.383 0Z"/>
+              <g aria-hidden="true">
+                <g class="slide slide-car" visibility="hidden" transform="translate(388.385 388.385) scale(0.04) translate(-388.385 -388.385)">
+                  <g clip-path="url(#period-mask)">
+                    <svg x="0" y="0" width="777" height="777" viewBox="200 0 624 624">
+                      <image href="assets/slide-car.jpg?v=garage" width="1024" height="624" />
+                    </svg>
+                  </g>
+                </g>
+                <g class="slide slide-text" visibility="hidden" transform="translate(388.385 388.385) scale(0.04) translate(-388.385 -388.385)">
+                  <g clip-path="url(#period-mask)">
+                    <svg x="0" y="0" width="777" height="777" viewBox="420 20 400 400">
+                      <image href="assets/slide-text.jpg" width="1024" height="483" />
+                    </svg>
+                  </g>
+                </g>
+                <g class="slide slide-delivery" visibility="hidden" transform="translate(388.385 388.385) scale(0.04) translate(-388.385 -388.385)">
+                  <g clip-path="url(#period-mask)">
+                    <svg x="0" y="0" width="777" height="777" viewBox="200 0 624 624">
+                      <image href="assets/slide-delivery.jpg" width="1024" height="624" />
+                    </svg>
+                  </g>
+                </g>
+              </g>
+            </svg>
+            <div class="reg-slot">
+              <svg class="reg-mark" viewBox="688 0 89 93" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#fff" d="M766.345 48.6417V44.4122C766.345 37.3702 766.339 32.6181 766.087 28.9327C765.842 25.3422 765.4 23.5425 764.896 22.3253C762.964 17.6616 759.258 13.9562 754.595 12.0244C753.378 11.5203 751.578 11.078 747.987 10.833C744.302 10.5816 739.55 10.5762 732.508 10.5762C725.466 10.5762 720.714 10.5816 717.028 10.833C713.438 11.078 711.638 11.5202 710.421 12.0244C705.757 13.9562 702.052 17.6616 700.12 22.3253C699.616 23.5425 699.174 25.3423 698.929 28.9327C698.677 32.6181 698.672 37.3702 698.672 44.4122V48.6417C698.672 55.6837 698.677 60.4358 698.929 64.1213C699.174 67.7115 699.616 69.5114 700.12 70.7287C702.052 75.3923 705.757 79.0978 710.421 81.0295C711.638 81.5337 713.438 81.9759 717.028 82.2209C720.714 82.4724 725.466 82.4787 732.508 82.4787V93.052C718.713 93.052 711.815 93.0518 706.374 90.7981C699.347 87.887 693.717 82.3875 690.641 75.4514L690.352 74.7756C688.098 69.3347 688.098 62.4368 688.098 48.6417V44.4122C688.098 31.0481 688.097 24.1572 690.146 18.793L690.352 18.2784C693.263 11.2508 698.762 5.62174 705.698 2.54493L706.374 2.25587C711.815 0.00217271 718.713 0.00195313 732.508 0.00195312C746.303 0.00195312 753.201 0.0021677 758.642 2.25587C765.896 5.26075 771.659 11.0242 774.664 18.2784C776.918 23.7193 776.918 30.6172 776.918 44.4122V48.6417C776.918 62.4368 776.918 69.3347 774.664 74.7756L774.375 75.4514C771.298 82.3875 765.669 87.887 758.642 90.7981L758.127 91.0032C752.763 93.0522 745.872 93.052 732.508 93.052V82.4787C739.55 82.4787 744.302 82.4723 747.987 82.2209C751.578 81.9759 753.378 81.5337 754.595 81.0295C759.258 79.0978 762.964 75.3923 764.896 70.7287C765.4 69.5114 765.842 67.7115 766.087 64.1213C766.339 60.4358 766.345 55.6837 766.345 48.6417Z"/>
+                <path fill="#fff" d="M722.307 51.6928V43.1556H733.273C735.579 43.1556 737.345 42.5669 738.572 41.3893C739.847 40.2118 740.485 38.6172 740.485 36.6056C740.485 34.7411 739.872 33.1956 738.645 31.969C737.419 30.7424 735.652 30.1291 733.346 30.1291H722.307V21.1503H734.671C738.106 21.1503 741.123 21.8127 743.723 23.1374C746.324 24.4131 748.36 26.2039 749.832 28.51C751.304 30.816 752.04 33.4654 752.04 36.4584C752.04 39.5003 751.304 42.1744 749.832 44.4804C748.36 46.7373 746.299 48.5036 743.65 49.7793C741 51.055 737.885 51.6928 734.303 51.6928H722.307ZM713.475 73.1094V21.1503H725.03V73.1094H713.475ZM741.736 73.1094L725.545 50.7361L736.143 47.8658L755.425 73.1094H741.736Z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="word" id="word" aria-label="Done.">
+          <svg class="meas" viewBox="0 0 1360 390" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path id="meas-d" fill="#fff" d="M94.5293 1.32702C141.15 0.440187 182.028 -2.99667 228.599 6.59362C282.286 17.6496 331.205 44.777 361.969 91.1854C389.026 132.003 398.165 185.161 388.225 232.95C377.608 283.994 351.436 323.692 307.866 352.197C238.051 396.225 162.921 383.855 85.3301 383.531C67.5879 383.447 49.8457 383.473 32.1035 383.607C24.514 383.73 7.51205 384.671 0.634766 384.068L0 382.838C1.69042 379.943 5.78611 378.367 8.82812 376.07C31.3052 359.104 43.3133 329.594 46.7275 302.242C51.8082 264.118 48.7512 225.254 49.6123 186.881C49.5295 176.233 49.7368 165.34 49.623 154.715C49.0923 104.945 55.4953 43.5982 10.96 9.36315C8.23203 7.26602 2.00984 4.51558 0.185547 2.07409L0.8125 0.0662751C32.028 1.54818 63.2852 1.96853 94.5293 1.32702ZM197.324 10.2118C183.78 7.00499 162.442 4.22666 148.467 5.45397C132.24 6.9127 118.497 10.9267 107.979 24.1385C85.8113 51.9863 87.635 91.1852 87.6543 124.419L87.7178 188.433L87.6699 250.489C87.6583 266.214 87.2473 281.082 88.8643 296.768C94.9483 355.778 133.026 385.802 192.118 379.043C210.589 376.972 228.429 371.091 244.511 361.772C279.663 340.155 298.806 310.894 311.629 271.505C343.553 173.439 309.49 36.7734 197.324 10.2118Z"/>
+            <rect id="meas-p" x="1287" y="315" width="73" height="73"/>
+          </svg>
+
+          <div class="glyph g-o">
+            <svg viewBox="0 0 1360 390" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill="#fff" d="M549.963 110.69C586.532 107.848 627.18 117.514 656.287 140.535C685.183 163.274 703.743 196.666 707.804 233.217C712.098 270.333 701.484 307.639 678.274 336.919C651.366 370.456 617.281 384.269 575.683 388.887C532.648 390.279 495.284 383.531 461.493 354.415C433.882 330.391 417.004 296.335 414.607 259.809C412.032 222.803 424.178 186.278 448.399 158.187C475.157 127.324 509.958 113.583 549.963 110.69ZM601.886 129.965C587.383 119.992 569.768 115.589 552.28 117.564C482.199 126.877 466.319 222.176 474.334 278.648C481.325 327.912 511.627 389.547 570.61 381.858C666.685 365.14 675.999 181.407 601.886 129.965Z"/>
+            </svg>
+          </div>
+          <div class="glyph g-n">
+            <svg viewBox="0 0 1360 390" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill="#fff" d="M891.934 110.713C903.361 109.641 922.602 112.667 933.093 117.161C983.59 138.808 983.288 178.356 983.164 222.778L983.157 273.462C983.188 308.245 978.383 364.432 1018.54 380.065C1020.78 380.935 1021.47 380.747 1022.39 382.764L1021.43 383.83C1014.9 384.54 1004.04 384.23 997.098 384.232L954.137 384.218L915.593 384.197C908.112 384.196 897.071 384.57 889.93 383.416C892.089 382.357 895.06 381.12 897.365 380.383C919.577 373.948 931.174 348.488 932.366 326.384C934.818 280.83 934.919 230.874 932.9 185.353C930.842 138.879 888.345 117.981 846.451 135.382C826.684 143.553 810.986 159.266 802.824 179.045C798.948 188.535 799.691 233.212 800.124 246.086C801.284 280.631 795.993 319.005 807.574 351.798C814.677 371.918 825.902 375.745 843.627 383.397C836.316 384.696 715.4 384.858 711.308 383.571L710.921 382.397C716.205 377.636 722.077 378.868 730.935 369.859C749.055 351.43 750.47 320.254 750.625 295.718L750.703 225.321C750.687 191.597 755.321 136.997 717.451 121.138C715.215 120.202 712.453 119.684 710.82 118.029L711.401 116.616C717.892 115.555 735.214 116.024 742.757 116.038L800.898 115.997L800.774 166.667C823.79 131.973 849.839 114.032 891.934 110.713Z"/>
+            </svg>
+          </div>
+          <div class="glyph g-e">
+            <svg viewBox="0 0 1360 390" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill="#fff" d="M1145.32 110.568C1198.56 107.192 1249.29 135.438 1264.33 188.518C1268.15 202.025 1269.03 211.12 1269.58 225.153C1204.36 226.191 1137.96 224.688 1072.55 225.4C1071.88 263.33 1078.19 299.691 1105.01 328.269C1142.74 368.484 1207.17 369.287 1246.83 331.745C1254.84 323.391 1257.47 319.519 1263.59 309.856C1265.52 309.547 1264.54 309.467 1266.56 310.598C1269.08 317.434 1253.53 338.45 1248.74 344.271C1228.27 369.437 1198.58 385.37 1166.29 388.529C1036.37 401.027 974.861 253.353 1051.74 157.261C1074.39 128.946 1108.32 113.87 1144.17 110.705C1144.56 110.659 1144.93 110.614 1145.32 110.568ZM1205.57 159.149C1194.95 133.223 1173.52 114.594 1144.24 117.535C1097.32 125.629 1078.01 174.364 1073.18 216.409L1145.25 216.373L1214.85 216.385C1215 196.172 1213.3 178.038 1205.57 159.149Z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="hint">Клик или <button type="button" id="replay">ещё раз</button></p>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-shot">
+      <img src="assets/People_sitting_in_public_plaza_202608271923%201.png" alt="Билборды Done на стене здания" />
+      <span class="about-shot-label">О проекте</span>
+    </div>
+    <div class="about-body">
+      <div class="about-intro">
+        <h2>YouDo обещает, что кто-то сделает. Done обещает, что уже сделано.</h2>
+        <p class="lead">Сервис короткого пути: от бытовой проблемы до готового решения без лишних согласований. Название и знак фиксируют финальное состояние — вопрос решён, задача закрыта, точка.</p>
+      </div>
+      <div class="about-grid">
+        <article class="about-card">
+          <strong>Слоган</strong>
+          <h3>Need something done? Done.</h3>
+          <p>Один вопрос и моментальное решение. Название бренда работает как окончательный ответ.</p>
+        </article>
+        <article class="about-card">
+          <strong>Знак</strong>
+          <h3>Точка, а не галочка</h3>
+          <p>Галочка — шаблон интерфейсов. Точка — знак из живой речи: дело сделано, разговор окончен, результат зафиксирован.</p>
+        </article>
+        <article class="about-card">
+          <strong>Отношение</strong>
+          <h3>Партнёр, а не ресурс</h3>
+          <p>Биржи часто превращают исполнителей в безликую рабочую силу с демпингом цен. Done выстраивает уважительный диалог на равных: мастер видит чёткую задачу, заказчик — опытного специалиста.</p>
+        </article>
+        <article class="about-card">
+          <strong>Кадр</strong>
+          <h3>Два человека и результат</h3>
+          <p>В фокусе — мастер и заказчик в момент сдачи работы. Без постановочных улыбок и взгляда в камеру: только живой контекст и честное дело.</p>
+        </article>
+        <article class="about-card">
+          <strong>Голос бренда</strong>
+          <h3>Язык действий</h3>
+          <p>В интерфейсе и коммуникации нет канцелярита и заигрываний: только понятные глаголы, статус и время.</p>
+        </article>
+        <article class="about-card">
+          <strong>Шрифт</strong>
+          <h3>Характер Onest</h3>
+          <p>Открытый, современный гротеск без декоративных излишеств. Одинаково уверенно звучит на крупных билбордах и в мелких строках мобильного интерфейса.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="style" id="style">
+    <div class="style-shot">
+      <img src="assets/magnific_img2-img1_O6ZgP5Rynm%2012.png" alt="Элементы стиля Done" />
+      <div class="style-bar">
+        <span>Элементы стиля</span>
+        <nav>
+          <a href="#style-type">Типографика</a>
+          <a href="#style-logo">Логотип</a>
+          <a href="#style-color">Цвет</a>
+          <a href="#store">Стор</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="style-type" id="style-type">
+      <div class="style-type-head">
+        <span class="face">Onest</span>
+        <p class="display">Need something<br>done?</p>
+      </div>
+      <p class="copy">Шрифт Onest звучит спокойно и прямолинейно: уверенный Bold для заголовков-действий и чистый Medium для пояснений. Палитра поддерживает ощущение реального дома: фактурная бумага Paper задаёт фон, глубокий Ink держит контраст и знак, а приглушённые Sage и Clay расставляют акценты в ключевых точках взаимодействия.</p>
+    </div>
+
+    <div class="style-board" id="style-logo">
+      <div class="cell cell-logo">
+        <img class="word" src="logos/Лого 2.svg" alt="Done.">
+      </div>
+      <div class="cell cell-sage" id="style-color">
+        <span class="lab">Sage</span>
+        <div class="codes">
+          <span class="hex">HEX #698368</span>
+          <span class="val">HSL 118/11/46/100</span>
+        </div>
+      </div>
+      <div class="cell cell-shot">
+        <img class="bg" src="assets/photo-style-shelf.jpg" alt="">
+        <div class="dim"></div>
+        <img class="mark" src="logos/Logo знак.svg" alt="">
+      </div>
+      <div class="cell cell-ink">
+        <span class="lab">Ink</span>
+        <div class="codes">
+          <span class="hex">HEX #141311</span>
+          <span class="val">HSL 40/8/7/100</span>
+        </div>
+      </div>
+      <div class="cell cell-clay">
+        <span class="lab">Clay</span>
+        <div class="codes">
+          <span class="hex">HEX #C27856</span>
+          <span class="val">HSL 19/47/55/100</span>
+        </div>
+      </div>
+      <div class="cell cell-stone">
+        <span class="lab">Stone</span>
+        <div class="codes">
+          <span class="hex">HEX #C9C0B3</span>
+          <span class="val">HSL 35/17/75/100</span>
+        </div>
+      </div>
+      <div class="cell cell-paper">
+        <span class="lab">Paper</span>
+        <div class="codes">
+          <span class="hex">HEX #F3EEE4</span>
+          <span class="val">HSL 40/38/92/100</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="style-store" id="store">
+      <div class="kicker">Google Play</div>
+      <h3>Как в сторе</h3>
+      <div class="app-showcase-grid">
+        <div class="store">
+          <div class="store-head">
+            <span class="app-icon md"><img src="logos/Logo знак без R.svg" alt=""></span>
+            <div>
+              <h4>Done</h4>
+              <p>Need something done? Done.</p>
+              <div class="stars">4,9 · 12 тыс. отзывов · Инструменты</div>
+            </div>
+          </div>
+          <div class="shots">
+            <article class="phone" style="background:#F3EEE4;color:#141311">
+              <div class="status"><span>14:32</span><span>5G</span></div>
+              <h5>Need something done? Done<span style="color:#C27856">.</span></h5>
+              <p class="sub">Сантехник, уборка, доставка — до результата.</p>
+              <div class="chips">
+                <span class="chip" style="background:#C9C0B3;color:#141311">Ремонт</span>
+                <span class="chip" style="background:#C9C0B3;color:#141311">Клининг</span>
+                <span class="chip" style="background:#C9C0B3;color:#141311">Курьер</span>
+              </div>
+              <span class="btn">Создать задачу</span>
+            </article>
+            <article class="phone" style="background:#141311;color:#F3EEE4">
+              <div class="status"><span>14:32</span><span>5G</span></div>
+              <h5>Новая задача</h5>
+              <p class="sub">Что нужно сделать?</p>
+              <span class="task" style="background:#2A2824;color:#F3EEE4">Починить смеситель</span>
+              <span class="task" style="background:#2A2824;color:#F3EEE4">Уборка 2к сегодня</span>
+              <span class="task" style="background:#2A2824;color:#C9C0B3">Забрать посылку</span>
+              <span class="btn">Дальше</span>
+            </article>
+            <article class="phone" style="background:#F3EEE4;color:#141311">
+              <div class="status"><span>14:32</span><span>5G</span></div>
+              <h5>3 отклика</h5>
+              <p class="sub">Починить смеситель</p>
+              <span class="task" style="background:#fff;color:#141311">Иван · 4,9 · 1 200 ₽</span>
+              <span class="task" style="background:#fff;color:#141311">Марина · 5,0 · 1 400 ₽</span>
+              <span class="task" style="background:#fff;color:#141311">Сергей · 4,8 · 990 ₽</span>
+              <span class="btn">Выбрать</span>
+            </article>
+            <article class="phone" style="background:#141311;color:#F3EEE4">
+              <div class="status"><span>14:32</span><span>5G</span></div>
+              <h5>Закрыта<span style="color:#698368">.</span></h5>
+              <p class="sub">Выполнено в 16:18. Оплата переведена.</p>
+              <span class="task" style="background:#2A2824;color:#F3EEE4">Иван · смеситель</span>
+              <span class="task" style="background:#2A2824;color:#C9C0B3">1 200 ₽ · оплачено</span>
+              <span class="btn">Оценить</span>
+            </article>
+          </div>
+        </div>
+        <aside class="icon-panel">
+          <h3>Иконка</h3>
+          <div class="icon-foot">
+            <div class="icon-row">
+              <div class="icon-set">
+                <div class="icon-scale">
+                  <span class="app-icon lg"><img src="logos/Logo знак без R.svg" alt="Иконка Done"></span>
+                  <span class="app-icon md"><img src="logos/Logo знак без R.svg" alt=""></span>
+                  <span class="app-icon sm"><img src="logos/Logo знак без R.svg" alt=""></span>
+                </div>
+                <p class="icon-meta">Размеры как в Google Play: 112, 56 и 32 px.</p>
+              </div>
+            </div>
+            <div class="icon-context">
+              <h4>Смысл знака Period</h4>
+              <p class="note">Точка символизирует финал любого дела. В приложении она становится узнаваемым элементом стиля: акцентной точкой в слове, индикатором закрытой задачи и функциональной геометрией иконки.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="use" id="use">
+    <div class="use-shot">
+      <img src="assets/Man_walking_past_modern_storefront_202608272001.jpeg" alt="Витрина Done на улице" />
+      <span class="about-shot-label">Примеры использования</span>
+    </div>
+    <div class="use-intro">
+      <h2>Точка держит фокус на человеке, а не на услуге.</h2>
+      <p class="lead">Фирменный знак работает как видоискатель: отсекает визуальный шум и оставляет в центре живое дело — мастера у открытого капота, передачу коробки в дверях или спокойную работу за текстом. В любом формате макет говорит на языке действия: ясный вопрос о задаче и один окончательный ответ — Done.</p>
+    </div>
+    <div class="use-body">
+      <div class="use-panel">
+        <div class="use-stories" aria-hidden="true">
+          <span class="is-on"><i></i></span>
+          <span><i></i></span>
+          <span><i></i></span>
+          <span><i></i></span>
+        </div>
+        <div class="use-slider" data-auto-slider>
+          <img class="is-on" src="New/image%20333.png" alt="Пример использования Done" />
+          <img src="New/image%20348.png" alt="Пример использования Done" />
+          <img src="New/image%20349.png" alt="Пример использования Done" />
+          <img src="New/image%20350.png" alt="Пример использования Done" />
+        </div>
+      </div>
+      <div class="use-panel use-panel-format" data-format-slider>
+        <div class="use-formats" role="tablist" aria-label="Формат кадра">
+          <button type="button" data-format="h">Билборд</button>
+          <button type="button" data-format="v" class="is-on">Ситилайт</button>
+          <button type="button" data-format="sq">Пост</button>
+        </div>
+        <div class="use-stage" data-format="v">
+          <div class="use-frame-wrap">
+            <div class="use-frame">
+          <div class="use-slider" data-format-set="h" hidden>
+            <img class="is-on" src="New/Gor/Frame%2092.png" alt="Горизонтальный макет Done" />
+            <img src="New/Gor/Frame%2090.png" alt="Горизонтальный макет Done" />
+            <img src="New/Gor/Frame%2095.png" alt="Горизонтальный макет Done" />
+          </div>
+          <div class="use-slider" data-format-set="v">
+            <img class="is-on" src="New/Vert/1.png" alt="Вертикальный макет Done" />
+            <img src="New/Vert/1235.png" alt="Вертикальный макет Done" />
+            <img src="New/Vert/2.png" alt="Вертикальный макет Done" />
+          </div>
+          <div class="use-slider" data-format-set="sq" hidden>
+            <img class="is-on" src="New/Cub/10.png" alt="Квадратный макет Done" />
+            <img src="New/Cub/1232.png" alt="Квадратный макет Done" />
+            <img src="New/Cub/1236.png" alt="Квадратный макет Done" />
+          </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="use-rules">
+      <div class="rules-table">
+        <article class="rule-row">
+          <div class="rule-left">
+            <span class="rule-num">01</span>
+            <h4 class="rule-title">Одно действие в вопросе</h4>
+          </div>
+          <div class="rule-right">
+            <p>Никаких сложных конструкций. Только суть проблемы: «Need the car repaired?», «Need a text written?». Вопрос формулируется прямо и сразу задаёт конкретное действие.</p>
+          </div>
+        </article>
+
+        <article class="rule-row">
+          <div class="rule-left">
+            <span class="rule-num">02</span>
+            <h4 class="rule-title">Человек в фокусе точки</h4>
+          </div>
+          <div class="rule-right">
+            <p>Форма знака работает как маска: отсекает лишний фон и фокусирует взгляд на мастере, клиенте и предмете передачи. Без постановочных улыбок и взгляда в камеру — честный рабочий контекст.</p>
+          </div>
+        </article>
+
+        <article class="rule-row">
+          <div class="rule-left">
+            <span class="rule-num">03</span>
+            <h4 class="rule-title">Финал — только Done.</h4>
+          </div>
+          <div class="rule-right">
+            <p>Никаких слоганов «в процессе» или «лучшие специалисты города». Ответ всегда один — дело сделано. Знак-точка в логотипе ставит финальную точку в диалоге.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="use-reel" data-fast-slider>
+      <img class="is-on" src="New/Slider/1238.png" alt="" />
+      <img src="New/Slider/1240.png" alt="" />
+      <img src="New/Slider/1241.png" alt="" />
+      <img src="New/Slider/1242.png" alt="" />
+      <img src="New/Slider/1243.png" alt="" />
+      <img src="New/Slider/2.png" alt="" />
+    </div>
+  </section>
+
+  <footer class="site-foot">Done.</footer>
+
+  <script src="vendor/motion.js"></script>
+  <script>
+    const { animate, stagger } = Motion;
+    const playfield = document.getElementById("playfield");
+    const stage = document.getElementById("stage");
+    const screen = document.querySelector(".screen");
+    const word = document.getElementById("word");
+    const replay = document.getElementById("replay");
+    const d = document.getElementById("g-d");
+    const p = document.getElementById("g-p");
+    const o = document.querySelector(".g-o");
+    const n = document.querySelector(".g-n");
+    const e = document.querySelector(".g-e");
+    const letters = [o, n, e];
+    const sloganEl = document.querySelector(".slogan");
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const fill = document.querySelector(".p-fill");
+    const regMark = document.querySelector(".reg-mark");
+    const measD = document.getElementById("meas-d");
+    const measP = document.getElementById("meas-p");
+    const dPath = d.querySelector("path");
+    const ring = document.querySelector(".p-ring");
+    const lockupInk = [dPath, ring, fill].concat(Array.from(regMark.querySelectorAll("path")));
+    const easeRise = [0.22, 1, 0.36, 1];
+    const easeGrow = [0.4, 0, 0.2, 1];
+    const INK = "#141311";
+    const SLOGANS = [
+      ["Need", "the car", "repaired?"],
+      ["Need", "a text", "written?"],
+      ["Need", "something", "delivered?"]
+    ];
+    const COLORS = ["#C27856", "#698368", "#C9C0B3"];
+    const VIDEO_SRC = [
+      "assets/video/scene-1.mp4",
+      "assets/video/scene-2.mp4",
+      "assets/video/scene-3.mp4",
+      "assets/video/scene-4.mp4"
+    ];
+    const videoBed = document.getElementById("video-bed");
+    const videoEls = [
+      document.getElementById("video-a"),
+      document.getElementById("video-b")
+    ];
+    let chars = [];
+    let run = 0;
+    let playing = [];
+    let videoGen = 0;
+    let videoOn = 0;
+    let videoIndex = 0;
+
+    function haltVideos() {
+      videoEls.forEach(function (v) {
+        v.onended = null;
+        v.oncanplay = null;
+        v.onloadeddata = null;
+        v.onerror = null;
+        try { v.pause(); } catch (err) {}
+        v.loop = false;
+        v.removeAttribute("src");
+        try { v.load(); } catch (err) {}
+        v.style.opacity = "0";
+      });
+      videoBed.style.opacity = "0";
+      videoOn = 0;
+      videoIndex = 0;
+    }
+
+    function invalidateVideos() {
+      videoGen += 1;
+    }
+
+    function stopPlaying() {
+      invalidateVideos();
+      playing.forEach(function (a) {
+        try { if (a && a.stop) a.stop(); } catch (e) {}
+      });
+      playing = [];
+      hideSlides();
+      haltVideos();
+    }
+
+    function track(a) {
+      playing.push(a);
+      return a;
+    }
+
+    function whenDone(anim) {
+      if (!anim) return Promise.resolve();
+      return new Promise(function (resolve) {
+        var settled = false;
+        function done() {
+          if (settled) return;
+          settled = true;
+          resolve();
+        }
+        if (anim.finished && typeof anim.finished.then === "function") {
+          anim.finished.then(done, done);
+        } else {
+          done();
+          return;
+        }
+        var orig = anim.stop;
+        if (typeof orig === "function") {
+          anim.stop = function () {
+            try { orig.call(anim); } catch (e) {}
+            done();
+          };
+        }
+      });
+    }
+
+    const SLIDE_FROM = 0.04;
+    const PERIOD_C = 388.385;
+
+    function slideTransform(scale) {
+      return "translate(" + PERIOD_C + " " + PERIOD_C + ") scale(" + scale + ") translate(" + (-PERIOD_C) + " " + (-PERIOD_C) + ")";
+    }
+
+    function hideSlides() {
+      slides.forEach(function (s) {
+        s.style.removeProperty("transform");
+        s.style.removeProperty("visibility");
+        s.setAttribute("visibility", "hidden");
+        s.setAttribute("transform", slideTransform(SLIDE_FROM));
+      });
+    }
+
+    function revealSlide(el, duration, delay) {
+      var state = { s: SLIDE_FROM };
+      el.setAttribute("transform", slideTransform(SLIDE_FROM));
+      var waitMs = (delay || 0) * 1000;
+      var show = function () { el.setAttribute("visibility", "visible"); };
+      if (waitMs) {
+        var t = setTimeout(show, waitMs);
+        playing.push({ stop: function () { clearTimeout(t); } });
+      } else {
+        show();
+      }
+      return track(animate(state, { s: 1 }, {
+        duration: duration || 0.9,
+        delay: delay || 0,
+        ease: easeGrow,
+        onUpdate: function () {
+          el.setAttribute("transform", slideTransform(state.s));
+        }
+      }));
+    }
+
+    function concealSlides(duration) {
+      const visible = slides.filter(function (s) {
+        return s.getAttribute("visibility") !== "hidden";
+      });
+      if (!visible.length) return Promise.resolve();
+      return Promise.all(visible.map(function (el) {
+        var state = { s: 1 };
+        return whenDone(track(animate(state, { s: SLIDE_FROM }, {
+          duration: duration || 0.72,
+          ease: [0.5, 0, 1, 0.22],
+          onUpdate: function () {
+            el.setAttribute("transform", slideTransform(state.s));
+          }
+        }))).then(function () {
+          el.setAttribute("visibility", "hidden");
+        });
+      }));
+    }
+
+    function toCenterX(el) {
+      const field = playfield.getBoundingClientRect();
+      const box = el.getBoundingClientRect();
+      return (field.left + field.width / 2) - (box.left + box.width / 2);
+    }
+
+    function armVideo(el, src) {
+      return new Promise(function (resolve) {
+        var done = false;
+        function ok() {
+          if (done) return;
+          done = true;
+          el.oncanplay = null;
+          el.onloadeddata = null;
+          el.onerror = null;
+          resolve();
+        }
+        el.muted = true;
+        el.defaultMuted = true;
+        el.volume = 0;
+        el.playsInline = true;
+        el.setAttribute("muted", "");
+        el.setAttribute("playsinline", "");
+        if (el.getAttribute("src") === src && el.readyState >= 2) {
+          ok();
+          return;
+        }
+        el.oncanplay = ok;
+        el.onloadeddata = ok;
+        el.onerror = ok;
+        el.src = src;
+        el.load();
+        var t = setTimeout(ok, 2500);
+        playing.push({ stop: function () { clearTimeout(t); ok(); } });
+      });
+    }
+
+    async function playVideoSlot(gen, slot, index) {
+      if (gen !== videoGen) return;
+      const el = videoEls[slot];
+      const other = videoEls[1 - slot];
+      other.onended = null;
+      other.oncanplay = null;
+      await armVideo(el, VIDEO_SRC[index]);
+      if (gen !== videoGen) return;
+
+      el.onended = null;
+      el.oncanplay = null;
+      el.loop = false;
+      el.style.opacity = "0";
+
+      function tryPlay() {
+        if (gen !== videoGen) return;
+        if (el.readyState < 2) return;
+        try { el.currentTime = 0; } catch (err) {}
+        var playTry = el.play();
+        if (playTry && playTry.catch) {
+          playTry.catch(function () {
+            requestAnimationFrame(function () {
+              if (gen !== videoGen) return;
+              var retry = el.play();
+              if (retry && retry.catch) retry.catch(function () {});
+            });
+          });
+        }
+      }
+
+      if (el.readyState >= 2) {
+        tryPlay();
+      } else {
+        el.addEventListener("canplay", function onCanPlay() {
+          el.removeEventListener("canplay", onCanPlay);
+          if (gen !== videoGen) return;
+          tryPlay();
+        });
+      }
+
+      track(animate(el, { opacity: [0, 1] }, { duration: 0.7, ease: "easeOut" }));
+      track(animate(other, { opacity: [0, 0] }, { duration: 0.7, ease: "easeOut" }));
+      videoOn = slot;
+      videoIndex = index;
+      const nextIndex = index + 1 < VIDEO_SRC.length ? index + 1 : 0;
+      el.onended = function () {
+        if (gen !== videoGen) return;
+        playVideoSlot(gen, 1 - slot, nextIndex);
+      };
+      var preload = setTimeout(function () {
+        if (gen !== videoGen) return;
+        other.onended = null;
+        other.oncanplay = null;
+        armVideo(other, VIDEO_SRC[nextIndex]);
+      }, 800);
+      playing.push({ stop: function () { clearTimeout(preload); } });
+    }
+
+    function fadeFill(to, duration, delay, ease) {
+      var from = parseFloat(getComputedStyle(fill).opacity);
+      if (isNaN(from)) from = 1;
+      var state = { o: from };
+      return track(animate(state, { o: to }, {
+        duration: duration,
+        delay: delay || 0,
+        ease: ease || [0.4, 0, 0.2, 1],
+        onUpdate: function () {
+          var v = String(state.o);
+          fill.style.opacity = v;
+          fill.setAttribute("opacity", v);
+        }
+      }));
+    }
+
+    function fadeVideoBed(to, duration) {
+      const from = parseFloat(videoBed.style.opacity);
+      const start = Number.isFinite(from) ? from : 0;
+      return track(animate(videoBed, { opacity: [start, to] }, {
+        duration: duration == null ? 1.3 : duration,
+        ease: [0.45, 0, 0.2, 1]
+      }));
+    }
+
+    function startVideoQueue() {
+      invalidateVideos();
+      const gen = videoGen;
+      videoOn = 0;
+      videoIndex = 0;
+      videoEls.forEach(function (v) {
+        v.style.opacity = "0";
+      });
+      videoBed.style.opacity = "0";
+      fadeVideoBed(1, 1.35);
+      playVideoSlot(gen, 0, 0);
+    }
+
+    function wait(ms, id) {
+      return new Promise(function (resolve) {
+        const t = setTimeout(function () { resolve(id === run); }, ms);
+        playing.push({
+          stop: function () {
+            clearTimeout(t);
+            resolve(false);
+          }
+        });
+      });
+    }
+
+    function setSlogan(lines) {
+      sloganEl.innerHTML = lines.map(function (line) {
+        const parts = line.split(" ");
+        const html = parts.map(function (word, i) {
+          const lettersHtml = word.split("").map(function (c) {
+            return '<span class="ch">' + c + "</span>";
+          }).join("");
+          return i < parts.length - 1
+            ? lettersHtml + '<span class="ch sp">&nbsp;</span>'
+            : lettersHtml;
+        }).join("");
+        return '<span class="line" aria-hidden="true">' + html + "</span>";
+      }).join("");
+      sloganEl.setAttribute("aria-label", lines.join(" "));
+      chars = Array.from(sloganEl.querySelectorAll(".ch:not(.sp)"));
+      chars.forEach(function (ch) { ch.style.transform = "translateY(120%)"; });
+    }
+
+    function riseSlogan() {
+      if (!chars.length) return Promise.resolve();
+      return whenDone(track(animate(chars, { y: ["120%", "0%"] }, {
+        delay: stagger(0.02),
+        duration: 0.36,
+        ease: easeRise
+      })));
+    }
+
+    function dropSlogan() {
+      if (!chars.length) return Promise.resolve();
+      return whenDone(track(animate(chars, { y: "120%" }, { duration: 0.2, ease: [0.5, 0, 1, 0.2] })));
+    }
+
+    function paintBg(color, duration, delay) {
+      const opts = {
+        duration: duration == null ? 1.15 : duration,
+        delay: delay || 0,
+        ease: [0.45, 0, 0.2, 1]
+      };
+      return track(animate(screen, { backgroundColor: color }, opts));
+    }
+
+    function snapLockup(color) {
+      lockupInk.forEach(function (el) {
+        if (el) el.setAttribute("fill", color);
+      });
+      sloganEl.style.color = color;
+    }
+
+    function paintLockup(color, duration) {
+      const opts = {
+        duration: duration == null ? 1.15 : duration,
+        ease: [0.45, 0, 0.2, 1]
+      };
+      lockupInk.forEach(function (el) {
+        if (el) track(animate(el, { fill: color }, opts));
+      });
+      track(animate(sloganEl, { color: color }, opts));
+    }
+
+    function centerOf(el) {
+      const r = el.getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: r };
+    }
+
+    function clipToWord(on) {
+      if (!on) {
+        stage.style.clipPath = "";
+        return;
+      }
+      const s = stage.getBoundingClientRect();
+      const w = word.getBoundingClientRect();
+      stage.style.clipPath =
+        "inset(" +
+        Math.max(0, w.top - s.top) + "px " +
+        Math.max(0, s.right - w.right) + "px " +
+        Math.max(0, s.bottom - w.bottom) + "px " +
+        Math.max(0, w.left - s.left) + "px)";
+    }
+
+    function measure() {
+      d.style.transform = "none";
+      p.style.transform = "none";
+      const dBox = d.getBoundingClientRect();
+      const dDraw = dPath.getBoundingClientRect();
+      const pBox = p.getBoundingClientRect();
+      const fromD = measD.getBoundingClientRect();
+      const fromP = measP.getBoundingClientRect();
+      const wordBox = word.getBoundingClientRect();
+
+      d.style.transformOrigin =
+        ((dDraw.left + dDraw.width / 2 - dBox.left) / dBox.width) * 100 + "% " +
+        ((dDraw.top + dDraw.height / 2 - dBox.top) / dBox.height) * 100 + "%";
+      p.style.transformOrigin = "50% 50%";
+
+      const dFrom = centerOf(measD);
+      const dTo = centerOf(dPath);
+      const pFrom = centerOf(measP);
+      const pTo = { x: pBox.left + pBox.width / 2, y: pBox.top + pBox.height / 2 };
+
+      return {
+        d: {
+          x: dFrom.x - dTo.x,
+          y: dFrom.y - dTo.y,
+          scale: fromD.height / dDraw.height
+        },
+        p: {
+          x: pFrom.x - pTo.x,
+          y: pFrom.y - pTo.y,
+          scale: fromP.width / pBox.width
+        },
+        rise: wordBox.height * 1.1
+      };
+    }
+
+    function reset() {
+      letters.forEach(function (g) {
+        g.style.transition = "none";
+        g.classList.add("gone");
+        g.style.removeProperty("opacity");
+        g.style.opacity = "1";
+        g.style.transform = "translateY(110%)";
+      });
+      void word.offsetHeight;
+      letters.forEach(function (g) { g.style.transition = ""; });
+      setSlogan(SLOGANS[0]);
+      if (regMark) regMark.style.transform = "translateY(110%)";
+      hideSlides();
+      document.documentElement.style.backgroundColor = INK;
+      document.body.style.backgroundColor = INK;
+      screen.style.backgroundColor = INK;
+      fill.style.removeProperty("transition");
+      fill.style.opacity = "0";
+      fill.setAttribute("opacity", "0");
+      d.style.visibility = "hidden";
+      p.style.visibility = "hidden";
+      d.style.opacity = "0";
+      d.style.transform = "none";
+      p.style.transform = "none";
+      videoBed.style.opacity = "0";
+      screen.classList.remove("on-light");
+      snapLockup("#fff");
+      clipToWord(false);
+    }
+
+    async function play() {
+      const id = ++run;
+      stopPlaying();
+      reset();
+      await new Promise(function (r) { requestAnimationFrame(function () { requestAnimationFrame(r); }); });
+      if (id !== run) return;
+
+      const fit = measure();
+      const pCenter = toCenterX(p);
+      const dCenter = toCenterX(d);
+      const introRise = p.getBoundingClientRect().height * 0.4;
+
+      d.style.transform = "translate(" + dCenter + "px, 0px) scale(0.8)";
+      d.style.opacity = "0";
+      d.style.visibility = "hidden";
+      p.style.transform = "translate(" + pCenter + "px, " + introRise + "px) scale(1)";
+      p.style.visibility = "visible";
+
+      const riseP = track(animate(p, {
+        x: [pCenter, pCenter],
+        y: [introRise, 0],
+        scale: [1, 1]
+      }, { duration: 0.55, delay: 0.04, ease: easeRise }));
+      const riseReg = track(animate(regMark, { y: ["110%", "0%"] }, {
+        duration: 0.48,
+        delay: 0.08,
+        ease: easeRise
+      }));
+
+      await Promise.all([whenDone(riseP), whenDone(riseReg)]);
+      if (id !== run) return;
+
+      if (!(await wait(420, id))) return;
+
+      d.style.visibility = "visible";
+      d.style.opacity = "0";
+      const showD = Promise.all([
+        whenDone(track(animate(d, { opacity: [0, 1], x: [dCenter, 0], y: [0, 0], scale: [0.8, 1] }, {
+          duration: 0.75,
+          ease: easeGrow
+        }))),
+        whenDone(track(animate(p, { x: 0, y: 0, scale: 1 }, {
+          duration: 0.78,
+          ease: easeGrow
+        })))
+      ]);
+      const closeCut = fadeFill(1, 0.32, 0.08);
+      const bg1 = paintBg(COLORS[0], 0.8, 0.06);
+      const riseChars = riseSlogan();
+      const firstSlide = revealSlide(slides[0], 0.48, 0.04);
+      await Promise.all([showD, whenDone(closeCut), riseChars, whenDone(firstSlide), whenDone(bg1)]);
+      if (id !== run) return;
+
+      if (!(await wait(620, id))) return;
+
+      await dropSlogan();
+      if (id !== run) return;
+      setSlogan(SLOGANS[1]);
+      const slide2in = revealSlide(slides[1], 0.42, 0);
+      const bg2 = paintBg(COLORS[1], 0.52);
+      const text2 = riseSlogan();
+      await Promise.all([whenDone(slide2in), whenDone(bg2), text2]);
+      if (id !== run) return;
+
+      if (!(await wait(620, id))) return;
+
+      await dropSlogan();
+      if (id !== run) return;
+      setSlogan(SLOGANS[2]);
+      const slide3in = revealSlide(slides[2], 0.42, 0);
+      screen.classList.add("on-light");
+      paintLockup(INK, 0.52);
+      const bg3 = paintBg(COLORS[2], 0.52);
+      const text3 = riseSlogan();
+      await Promise.all([whenDone(slide3in), whenDone(bg3), text3]);
+      if (id !== run) return;
+
+      if (!(await wait(620, id))) return;
+
+      screen.classList.remove("on-light");
+      paintLockup("#fff", 0.9);
+      startVideoQueue();
+      const fadeToInk = paintBg(INK, 0.9, 0);
+      const leaveText = dropSlogan();
+      const photosOut = concealSlides(0.45);
+      const hideReg = whenDone(track(animate(regMark, { y: "110%" }, {
+        duration: 0.45,
+        ease: [0.5, 0, 1, 0.2]
+      })));
+
+      letters.forEach(function (g) {
+        g.style.transition = "none";
+        g.classList.remove("gone");
+        g.style.opacity = "1";
+        g.style.transform = "translateY(110%)";
+      });
+      void word.offsetHeight;
+      letters.forEach(function (g) { g.style.transition = ""; });
+
+      const shrinkD = track(animate(d, {
+        opacity: 1,
+        x: fit.d.x,
+        y: fit.d.y,
+        scale: fit.d.scale
+      }, { duration: 0.78, ease: easeGrow }));
+      const shrinkP = track(animate(p, {
+        x: fit.p.x,
+        y: fit.p.y,
+        scale: fit.p.scale
+      }, { duration: 0.78, ease: easeGrow }));
+      const riseO = track(animate(o, { y: ["110%", "0%"] }, { duration: 0.58, delay: 0.1, ease: easeRise }));
+      const riseN = track(animate(n, { y: ["110%", "0%"] }, { duration: 0.58, delay: 0.18, ease: easeRise }));
+      const riseE = track(animate(e, { y: ["110%", "0%"] }, { duration: 0.58, delay: 0.26, ease: easeRise }));
+
+      await Promise.all([
+        leaveText, photosOut, hideReg, whenDone(fadeToInk),
+        whenDone(shrinkD), whenDone(shrinkP),
+        whenDone(riseO), whenDone(riseN), whenDone(riseE)
+      ]);
+      if (id !== run) return;
+      clipToWord(true);
+    }
+
+    playfield.addEventListener("click", play);
+    replay.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      play();
+    });
+    play();
+  </script>
+  <script>
+    (function () {
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (!reduced) {
+        document.addEventListener("click", function (ev) {
+          var link = ev.target.closest("a[href^='#']");
+          if (!link) return;
+          var href = link.getAttribute("href");
+          if (!href || href === "#") return;
+          var target = document.querySelector(href);
+          if (!target) return;
+          ev.preventDefault();
+          var start = window.pageYOffset;
+          var end = target.getBoundingClientRect().top + start;
+          var dist = end - start;
+          var dur = Math.min(1100, Math.max(560, Math.abs(dist) * 0.42));
+          var t0 = performance.now();
+          function ease(t) { return 1 - Math.pow(1 - t, 3); }
+          function tick(now) {
+            var p = Math.min(1, (now - t0) / dur);
+            window.scrollTo(0, start + dist * ease(p));
+            if (p < 1) requestAnimationFrame(tick);
+            else history.pushState(null, "", href);
+          }
+          requestAnimationFrame(tick);
+        });
+      }
+
+      function makeSlider(root, ms, hoverPause) {
+        var imgs = Array.prototype.slice.call(root.querySelectorAll("img"));
+        var i = 0;
+        var timer = null;
+        function show(n) {
+          imgs[i].classList.remove("is-on");
+          i = (n + imgs.length) % imgs.length;
+          imgs[i].classList.add("is-on");
+        }
+        function start() {
+          if (reduced || imgs.length < 2 || timer) return;
+          timer = setInterval(function () { show(i + 1); }, ms);
+        }
+        function stop() {
+          if (timer) {
+            clearInterval(timer);
+            timer = null;
+          }
+        }
+        if (hoverPause !== false) {
+          root.addEventListener("mouseenter", stop);
+          root.addEventListener("mouseleave", start);
+        }
+        return { start: start, stop: stop };
+      }
+
+      document.querySelectorAll("[data-auto-slider]").forEach(function (el) {
+        var ms = 3800;
+        var panel = el.closest(".use-panel");
+        var bars = panel ? panel.querySelectorAll(".use-stories span") : [];
+        var imgs = Array.prototype.slice.call(el.querySelectorAll("img"));
+        var i = 0;
+        if (panel) panel.style.setProperty("--story-ms", (ms / 1000) + "s");
+
+        function paint(n) {
+          imgs[i].classList.remove("is-on");
+          i = (n + imgs.length) % imgs.length;
+          imgs[i].classList.add("is-on");
+          Array.prototype.forEach.call(bars, function (bar, idx) {
+            bar.classList.remove("is-on", "is-done");
+            void bar.offsetWidth;
+            if (idx < i) bar.classList.add("is-done");
+            else if (idx === i) bar.classList.add("is-on");
+          });
+        }
+
+        Array.prototype.forEach.call(bars, function (bar) {
+          var fill = bar.querySelector("i");
+          if (!fill) return;
+          fill.addEventListener("animationend", function () {
+            if (bar.classList.contains("is-on")) paint(i + 1);
+          });
+        });
+
+        if (panel) {
+          panel.addEventListener("mouseenter", function () { panel.classList.add("is-paused"); });
+          panel.addEventListener("mouseleave", function () { panel.classList.remove("is-paused"); });
+        }
+
+        if (reduced) return;
+        if (bars.length) paint(0);
+        else makeSlider(el, ms).start();
+      });
+
+      document.querySelectorAll("[data-fast-slider]").forEach(function (el) {
+        makeSlider(el, 1100, false).start();
+      });
+
+      var formatRoot = document.querySelector("[data-format-slider]");
+      if (!formatRoot) return;
+      var stage = formatRoot.querySelector(".use-stage");
+      var sets = {};
+      var ctrls = {};
+      formatRoot.querySelectorAll("[data-format-set]").forEach(function (el) {
+        var key = el.getAttribute("data-format-set");
+        sets[key] = el;
+        ctrls[key] = makeSlider(el, 3800);
+      });
+      function apply(fmt) {
+        stage.setAttribute("data-format", fmt);
+        Object.keys(sets).forEach(function (key) {
+          var on = key === fmt;
+          sets[key].hidden = !on;
+          if (on) ctrls[key].start();
+          else ctrls[key].stop();
+        });
+        formatRoot.querySelectorAll(".use-formats [data-format]").forEach(function (btn) {
+          btn.classList.toggle("is-on", btn.getAttribute("data-format") === fmt);
+        });
+      }
+      formatRoot.querySelectorAll(".use-formats [data-format]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          apply(btn.getAttribute("data-format"));
+        });
+      });
+      apply("v");
+    })();
+  </script>
+</body>
+</html>
